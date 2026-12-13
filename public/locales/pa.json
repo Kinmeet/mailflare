@@ -3240,5 +3240,14 @@
 	"calendar.customRepeat.unit": "ਦੁਹਰਾਅ ਇਕਾਈ",
 	"general.directAttachWarning": "ਕੁਝ ਈਮੇਲ ਸਰਵਰ 20 MB ਜਾਂ ਵੱਡੇ ਸੁਨੇਹੇ ਰੱਦ ਕਰਦੇ ਹਨ। ਉਸ ਤੋਂ ਵੱਡੀਆਂ ਫਾਈਲਾਂ ਸ਼ਾਇਦ ਨਾ ਪਹੁੰਚਣ।",
 	"general.linksExpire": "ਡਾਊਨਲੋਡ ਲਿੰਕ ਦੀ ਮਿਆਦ",
-	"general.linksExpireHint": "ਕਦੇ ਖਤਮ ਨਾ ਹੋਣ ਲਈ 0 ਰੱਖੋ"
+	"general.linksExpireHint": "ਕਦੇ ਖਤਮ ਨਾ ਹੋਣ ਲਈ 0 ਰੱਖੋ",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }

@@ -17,7 +17,6 @@ import type { McpPrincipal } from "./types";
 import { registerAdminMcpTools } from "./admin-tools";
 import { loadDirectory, searchGroups, searchPeople, visibleManagers } from "#lib/directory/service";
 import { registerPluginMcpTools } from "#lib/tools/registry";
-import { CALENDAR_TOOL_NAMES, calendarToolDescriptions, calendarToolSchemas, calendarToolScope, runCalendarTool } from "#lib/calendar/tools";
 
 const scopeByTool: Record<EmailToolName, string> = {
 	list_emails: "mcp:read", get_email: "mcp:read", get_thread: "mcp:read", search_emails: "mcp:read",
@@ -46,14 +45,6 @@ export function createMailflareMcpHandler(env: CloudflareEnv, principal: McpPrin
 		// Tools the apps offer (`registers.tools`); the mail tools below stay here until Email moves into its package.
 		await registerPluginMcpTools(server, env, principal, baseUrl, authorization);
 		if (principal.scopes.some((scope) => scope.startsWith("mcp:"))) {
-		if (principal.user.calendarEnabled) for (const name of CALENDAR_TOOL_NAMES) {
-			server.registerTool(name, { description: calendarToolDescriptions[name], inputSchema: calendarToolSchemas[name], annotations: { readOnlyHint: calendarToolScope(name) === "mcp:calendar-read", destructiveHint: name === "update_events" || name === "delete_events", openWorldHint: false } }, async (args) => {
-				if (!principal.scopes.includes(calendarToolScope(name))) return output({ error: "Permission denied" }, true);
-				audit(principal, name);
-				try { return output(untrusted(await runCalendarTool({ env, user: principal.user }, name, args))); }
-				catch (error) { return output({ error: error instanceof Error ? error.message : "Calendar tool failed" }, true); }
-			});
-		}
 		server.registerTool("list_mailboxes", { description: "List mailboxes allowed for this key", inputSchema: z.object({}) }, async () => {
 			if (!principal.scopes.includes("mcp:read")) return output({ error: "Permission denied" }, true);
 			const accessible = await listAccessibleMailboxes(getDb(env), principal.user);

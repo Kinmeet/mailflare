@@ -14,7 +14,7 @@ await build({
 	entryPoints: {
 		tools: join(root, "server/lib/calendar/tool-occurrences.ts"),
 		ui: join(root, "app/utils/calendar/calendar.ts"),
-		avail: join(root, "server/lib/booking/availability.ts"),
+		avail: join(root, "packages/plugin-app-calendar/src/system/lib/calendar/booking-service.ts"),
 		status: join(root, "server/lib/calendar/response-status.ts"),
 		fields: join(root, "server/lib/calendar/repeat-fields.ts"),
 		store: join(root, "server/lib/calendar/invite-store.ts"),

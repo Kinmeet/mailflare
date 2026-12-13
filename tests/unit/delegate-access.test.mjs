@@ -98,7 +98,7 @@ test("a shared-inbox manager cannot delete a contact never seen on that inbox", 
 });
 
 async function callMcpTool(f, principal, name, args) {
-	const handler = createMailflareMcpHandler(f.env, principal, "https://mail.test", "Bearer test");
+	const handler = await createMailflareMcpHandler(f.env, principal, "https://mail.test", "Bearer test");
 	try {
 		const response = await handler.fetch(new Request("https://mail.test/mcp", {
 			method: "POST",

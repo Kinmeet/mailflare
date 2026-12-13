@@ -100,7 +100,7 @@ function mutationExports(source) {
 	return found;
 }
 const resolveImport = (file, specifier) => {
-	const alias = { "#lib/": "server/lib/", "#handlers/": "server/handlers/", "#db/": "server/db/" };
+	const alias = { "#lib/": "server/lib/", "#handlers/": "server/handlers/", "#db/": "server/db/", "@mailflare/plugin-sdk/host/": "server/" };
 	const prefix = Object.keys(alias).find((key) => specifier.startsWith(key));
 	const base = prefix ? join(root, alias[prefix], specifier.slice(prefix.length)) : specifier === "#db" ? join(root, "server/db") : specifier.startsWith(".") ? resolve(dirname(file), specifier) : null;
 	return base && [`${base}.ts`, join(base, "index.ts")].find((candidate) => existsSync(candidate));
@@ -125,7 +125,12 @@ function handlerSource(file, seen = new Set()) {
 	}
 	return all;
 }
-const handlers = [...walk(api)].map((file) => ({ file, relative: file.slice(api.length + 1).replaceAll("\\", "/") }))
+// App packages keep their handlers in src/routes, under the same /api paths (packages/plugin-app-*/src/routes.ts).
+const packageRoutes = readdirSync(join(root, "packages")).map((name) => join(root, "packages", name, "src", "routes")).filter((directory) => existsSync(directory));
+const handlers = [
+	...[...walk(api)].map((file) => ({ file, relative: file.slice(api.length + 1).replaceAll("\\", "/") })),
+	...packageRoutes.flatMap((directory) => [...walk(directory)].map((file) => ({ file, relative: file.slice(directory.length + 1).replaceAll("\\", "/") }))),
+]
 	.map((entry) => ({ ...entry, methods: [...mutationExports(readFileSync(entry.file, "utf8"))] }))
 	.filter((entry) => entry.methods.length);
 

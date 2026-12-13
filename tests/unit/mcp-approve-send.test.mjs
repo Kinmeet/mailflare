@@ -12,7 +12,6 @@ const { app, newDatabase } = await loadApp("mcp-approve-send", `export { createM
 	`,
 	"#lib/agent/tools": `export const EMAIL_TOOL_NAMES = []; export const emailToolDescriptions = { edit_draft: "" }; export const emailToolSchemas = { edit_draft: { shape: {} } }; export const runEmailTool = () => { throw new Error("not under test"); };`,
 	"#lib/agent/edit-draft": `export const editAgentDraft = () => { throw new Error("not under test"); };`,
-	"#lib/calendar/tools": `export const CALENDAR_TOOL_NAMES = []; export const calendarToolDescriptions = {}; export const calendarToolSchemas = {}; export const calendarToolScope = () => "mcp:calendar-read"; export const runCalendarTool = () => { throw new Error("not under test"); };`,
 	"#lib/tools/registry": `export const registerPluginMcpTools = async () => {};`,
 	"./admin-tools": `export const registerAdminMcpTools = () => {};`,
 } });

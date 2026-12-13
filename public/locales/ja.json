@@ -3217,5 +3217,14 @@
 	"calendar.customRepeat.unit": "繰り返しの単位",
 	"general.directAttachWarning": "20 MB 以上のメッセージを拒否するメールサーバーがあります。それより大きいファイルは届かない可能性があります。",
 	"general.linksExpire": "ダウンロードリンクの有効期限",
-	"general.linksExpireHint": "0 にすると無期限になります"
+	"general.linksExpireHint": "0 にすると無期限になります",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }

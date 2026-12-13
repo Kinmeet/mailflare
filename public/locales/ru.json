@@ -3282,5 +3282,14 @@
 	"calendar.customRepeat.unit": "Единица повторения",
 	"general.directAttachWarning": "Некоторые почтовые серверы отклоняют письма размером 20 МБ и больше. Более крупные файлы могут не дойти.",
 	"general.linksExpire": "Срок действия ссылки на скачивание",
-	"general.linksExpireHint": "Укажите 0, чтобы срок не истекал"
+	"general.linksExpireHint": "Укажите 0, чтобы срок не истекал",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }
