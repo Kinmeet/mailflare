@@ -164,6 +164,9 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: {
       compilerOptions: { noImplicitAny: false, noUncheckedIndexedAccess: false, allowImportingTsExtensions: true },
+      // The apps' screens live in each package's layer (packages/plugin-app-*/app), which Nuxt's default
+      // include (app/ and layers/*/app) does not reach.
+      include: ['../packages/*/app/**/*', '../packages/*/app/**/*.vue'],
     },
   },
   eslint: { config: { stylistic: false } },
