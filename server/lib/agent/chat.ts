@@ -27,7 +27,6 @@ import { mcpMessageNote, mcpSystemPrompt, mcpTools } from "./mcp/tools";
 import type { McpTemporaryServer } from "./mcp/types";
 import type { AgentChatFile, AgentToolContext } from "./types";
 import { normalizeTimeZone } from "#lib/time/utils";
-import { CALENDAR_TOOL_NAMES, calendarToolDescriptions, calendarToolSchemas, runCalendarTool } from "#lib/calendar/tools";
 
 /** Room for a table of emails; ordinary replies stay short because the prompt asks for it. */
 const MAX_OUTPUT_TOKENS = 8_000;
@@ -101,13 +100,9 @@ export async function createAgentChatStream(context: AgentToolContext, text: str
 		description: emailToolDescriptions[name], inputSchema: emailToolSchemas[name],
 		execute: async (input: unknown) => runEmailTool(context, name, input),
 	}]));
-	const calendarTools = context.user.calendarEnabled ? Object.fromEntries(CALENDAR_TOOL_NAMES.map((name) => [name, {
-		description: calendarToolDescriptions[name], inputSchema: calendarToolSchemas[name],
-		execute: async (input: unknown) => runCalendarTool(context, name, input),
-	}])) : {};
-	// Apps bring their own tools (`registers.tools`); only those of apps that are on are listed. Email's still live here until it moves.
+	// Apps bring their own tools (`registers.tools`); only those of apps that are on are listed. Email's tools still live here until Email moves into its package.
 	const appTools = await assistantPluginTools(context.env, { ...context, openEmailId } as never);
-	const result = streamText({ model: selection.model, system: agentSystemPrompt(settings?.instructions ?? "", timeZone) + mcpSystemPrompt(mcpServers), messages: prompt, tools: { ...appTools, ...tools, ...calendarTools, get_current_email: currentEmailTool(context, openEmailId), ...templateTools(context), ...readTools(context), ...changeTools(context), ...docsTools(), propose_emails: emailBatchTool(context), ...(files.length ? fileTools(files) : {}), ...(mcpServers.length ? mcpTools(context, mcpServers) : {}) }, stopWhen: stepCountIs(7), maxOutputTokens: MAX_OUTPUT_TOKENS, abortSignal: signal, onStepFinish: async ({ usage }) => { await recordAiUsage({ env: context.env, details: selection, usage, source: "chat" }); } });
+	const result = streamText({ model: selection.model, system: agentSystemPrompt(settings?.instructions ?? "", timeZone) + mcpSystemPrompt(mcpServers), messages: prompt, tools: { ...appTools, ...tools, get_current_email: currentEmailTool(context, openEmailId), ...templateTools(context), ...readTools(context), ...changeTools(context), ...docsTools(), propose_emails: emailBatchTool(context), ...(files.length ? fileTools(files) : {}), ...(mcpServers.length ? mcpTools(context, mcpServers) : {}) }, stopWhen: stepCountIs(7), maxOutputTokens: MAX_OUTPUT_TOKENS, abortSignal: signal, onStepFinish: async ({ usage }) => { await recordAiUsage({ env: context.env, details: selection, usage, source: "chat" }); } });
 	const encoder = new TextEncoder();
 	const id = conversation.id;
 	const stream = new ReadableStream<Uint8Array>({

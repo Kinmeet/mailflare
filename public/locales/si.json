@@ -3240,5 +3240,14 @@
 	"calendar.customRepeat.unit": "පුනරාවර්තන ඒකකය",
 	"general.directAttachWarning": "ඇතැම් ඊමේල් සේවාදායක 20 MB හෝ ඊට විශාල පණිවිඩ ප්‍රතික්ෂේප කරයි. ඊට විශාල ගොනු නොලැබිය හැක.",
 	"general.linksExpire": "බාගැනීමේ සබැඳිය කල් ඉකුත්වීම",
-	"general.linksExpireHint": "කිසිදා කල් ඉකුත් නොවීමට 0 යොදන්න"
+	"general.linksExpireHint": "කිසිදා කල් ඉකුත් නොවීමට 0 යොදන්න",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }

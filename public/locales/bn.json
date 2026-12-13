@@ -3240,5 +3240,14 @@
 	"calendar.customRepeat.unit": "পুনরাবৃত্তির একক",
 	"general.directAttachWarning": "কিছু ইমেল সার্ভার ২০ MB বা তার বড় বার্তা প্রত্যাখ্যান করে। এর চেয়ে বড় ফাইল পৌঁছাতে নাও পারে।",
 	"general.linksExpire": "ডাউনলোড লিঙ্কের মেয়াদ",
-	"general.linksExpireHint": "কখনও মেয়াদ শেষ না হলে 0 দিন"
+	"general.linksExpireHint": "কখনও মেয়াদ শেষ না হলে 0 দিন",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }

@@ -3282,5 +3282,14 @@
 	"calendar.customRepeat.unit": "Jednostka powtarzania",
 	"general.directAttachWarning": "Niektóre serwery poczty odrzucają wiadomości o rozmiarze 20 MB lub większym. Większe pliki mogą nie zostać dostarczone.",
 	"general.linksExpire": "Wygaśnięcie linku do pobrania",
-	"general.linksExpireHint": "Ustaw 0, aby nigdy nie wygasał"
+	"general.linksExpireHint": "Ustaw 0, aby nigdy nie wygasał",
+	"booking.bookings": "Bookings",
+	"booking.bookingsHint": "Who booked a time with you. Cancelling frees the time again.",
+	"booking.bookingsNone": "Nobody has booked yet.",
+	"booking.bookingsLoadFailed": "Could not load bookings.",
+	"booking.bookingsOtherGuests": "Other guests: {guests}",
+	"booking.bookingCancelled": "Cancelled",
+	"booking.cancelBooking": "Cancel booking",
+	"booking.cancelBookingConfirm": "Cancel the booking with {name}?",
+	"booking.cancelBookingFailed": "Could not cancel the booking."
 }
