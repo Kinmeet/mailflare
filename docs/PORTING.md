@@ -843,6 +843,20 @@ How it is built here:
   the sender of password resets when its domain sends through Cloudflare; otherwise the old guess (first admin
   mailbox, then `no-reply@`) is used. With Email off only the configured sender works. Upstream's other per-provider
   variables are not read (Cloudflare is the only provider).
+- **Calendar and Booking (phase 4).** Their server code is in `packages/plugin-app-calendar/src` and
+  `packages/plugin-app-booking/src` as upstream 0.6.0 has it (routes under `src/routes`, `src/routes.ts` mapping
+  each to its `/api` path, modules only the app uses under `src/system/lib`, Calendar's tools under `src/tools`);
+  their screens are in each package's layer (`app/pages`, `app/components/calendar`, `app/utils/calendar`).
+  Calendar offers `calendar.v1` (busy times, booked events) and its reminders run as the `calendar-reminders`
+  app job; its Assistant and MCP tools go through the tools register (`server/lib/tools`, upstream's). Booking
+  keeps its own `bookings` table, lists who booked on the Booking page and works without Calendar. Differences:
+  `bookings` is a core Drizzle migration (`20261213221024_add_bookings`), not a package migration, until the
+  plugin migrations ledger exists (phase 2); booking still works while it is unapplied (`reservationsAvailable`).
+  Calendar's `UpcomingPanel` and `UpcomingButton` are global components (`*.global.vue`) so the Booking page
+  shows them only when Calendar is built (upstream's `AppSlot`). Not ported yet: video calls on events (Calls,
+  phase 6) and hiding the guest field with Email off (needs the visible-apps list, phase 7). A layer's `~/`
+  is the root `app/`, so a moved file imports another moved file by relative path; `nuxt typecheck` covers
+  `packages/*/app` through `typescript.tsConfig.include`.
 - **Following upstream.** `port.mjs` maps `packages/**` to the same paths, `src/plugins/` to
   `server/generated/plugins/`, and rewrites `@/plugins/` to `#plugins/` and a package's `../../../src/lib/` to
   `../../../server/lib/`. Package screens (`*.tsx`), manifests, the resolver, the host generator and
