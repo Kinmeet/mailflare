@@ -9,6 +9,11 @@ const r = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
+      // App packages reach the system through the SDK's host facades, which only re-export these modules; tests read
+      // them straight from the system (a facade's own `#lib` import would be read as plugin-sdk's package import).
+      '@mailflare/plugin-sdk/host/lib': r('./server/lib'),
+      '@mailflare/plugin-sdk/host/db': r('./server/db'),
+      '@mailflare/plugin-sdk/host/app/api': r('./server/handlers/api'),
       '~': r('./app'),
       '#lib': r('./server/lib'),
       '#db': r('./server/db'),

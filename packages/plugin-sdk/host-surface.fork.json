@@ -1,0 +1,8 @@
+[
+	"lib/accounts/deletion-utils",
+	"lib/accounts/kind",
+	"lib/drive-client/drive-upload-types",
+	"lib/drive/shared-drives",
+	"lib/groups/hierarchy",
+	"lib/import/takeout-calendar-utils"
+]
