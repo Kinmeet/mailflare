@@ -809,6 +809,12 @@ How it is built here:
   indexes). `port.mjs` lists upstream's two files as "ported as" those. The `plugin_migrations` ledger is phase 2.
   Without 0120 every app counts as on (`getPluginStates` treats a missing table as no choices), and plugin storage
   (used only for the account clean-up failure list) fails quietly.
+- **App baselines.** An app that owns tables lists them in its manifest (`tables`) and gets
+  `migrations/sqlite/0000_baseline.sql` from `bun run db:baselines` (upstream's `generate-app-baselines.mjs`, SQLite
+  only, run over the fork's core migration history with `node:sqlite`). It is generated, never hand-written; the
+  core migrations still create the tables, so production only records the baseline once phase 2's ledger exists.
+  After a core migration that touches an owned table, re-run it; `tests/unit/app-baselines.test.mjs` fails while a
+  baseline is stale.
 - **Host.** `server/lib/plugins/` has upstream's `host` (hooks, cron, queue jobs, lifecycle), `context`, `state`,
   `storage`, `settings`, `secrets`, `routes` and their pure halves. `catalog.ts` replaces upstream's `sync.ts`,
   which commits the plugin list to the installation's repository (not ported: Workers Builds builds what is
