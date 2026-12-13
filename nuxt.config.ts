@@ -167,6 +167,8 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: {
       compilerOptions: { noImplicitAny: false, noUncheckedIndexedAccess: false, allowImportingTsExtensions: true },
+      // Nuxt includes only `layers/*/app`; the app packages are layers too, so typecheck their screens as well.
+      include: ['../packages/*/app/**/*', '../packages/*/app/**/*.vue'],
     },
   },
   eslint: { config: { stylistic: false } },
