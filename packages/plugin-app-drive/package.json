@@ -4,7 +4,8 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts"
 	},
 	"mailflare": {
 		"id": "app-drive",
@@ -24,12 +25,15 @@
 			"account": "driveEnabled",
 			"routes": [
 				"drive",
+				"drives",
+				"shared-drives",
 				"shared-files",
 				"messages/[messageId]/attachments/[attachmentId]/save-to-drive"
 			],
 			"pages": [
 				"/drive",
-				"/d"
+				"/d",
+				"/shared-drives"
 			]
 		},
 		"sdk": "^1.0.0",

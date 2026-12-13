@@ -757,7 +757,7 @@ endpoints work without them. Util modules already ported are listed so the scree
   in `app/types/admin/email/deliverability.ts`.
 - Settings > Import, Google Takeout cards for Calendar, Contacts and Drive (a8f6cab, 5a1466a,
   546c8ae) and the shared `takeout-data-import`. Utils: `app/utils/settings/mail/takeout-*-card.ts`,
-  types in `app/types/settings/takeout-cards.ts`; `uploadDriveSource` in `app/utils/drive/drive-upload.ts`.
+  types in `app/types/settings/takeout-cards.ts`; `uploadDriveSource` in `packages/plugin-app-drive/app/utils/drive/drive-upload.ts`.
 - Promotions (8e606ef): the Subscriptions page, "move to Promotions/Inbox" in the message actions and
   row actions with its toast (`promotion-toast`). The folder, its counts, the chip and settings are done.
 - Message list and details revamp with folder editing (06ffa4a): list pages, skeleton, windowed list,
@@ -774,7 +774,8 @@ https://claude.ai/artifact/YDtszGSR41eCvmynVCFE9W. Status:
 | 1 Foundations | workspaces, SDK, app layers, resolver, migrations 0120/0121, host, registers, availability, system mail, `port.mjs` | Done (this section) |
 | 2 Admin → Plugins and System | switch off/on, remove, remove data, check page, plugin migrations ledger | To do |
 | 3 Contacts | handlers, import, CardDAV area and screens in `packages/plugin-app-contacts`; `dav.areas` register | Done (below) |
-| 4 Calendar + Booking, 5 Drive | move each app's server code and screens into its package (in parallel) | To do |
+| 4 Calendar + Booking | move the app's server code and screens into its package | To do |
+| 5 Drive | handlers, registers and screens in `packages/plugin-app-drive`, with shared drives | Done (below) |
 | 6 Calls, 7 Email + Launcher + landing, 8 per-app backup and catching up | in that order | To do |
 
 How it is built here:
@@ -874,6 +875,28 @@ How it is built here:
   `user_profiles`), and the directory code already treats a missing table as "not set up".
 - **Not yet:** the `search_contacts` tool moves to the app's `tools` register once that register exists (the
   Assistant still gets it from `server/lib/agent/read-tools.ts`).
+
+### Drive (phase 5)
+
+Drive lives in `packages/plugin-app-drive`, laid out as upstream's package:
+
+- **Server.** Handlers are in `src/routes/` (upstream's paths, plus the fork's `drives/**` and `shared-drives/**`),
+  listed in `src/routes.ts`, every handler wrapped in `appGate("app-drive", ...)` as upstream does. The modules
+  upstream moved with the app (`attachments`, `auth`, `categories`, `category-names`, `content`, `import-store`,
+  `retention`) are in `src/system/lib/drive/`; the ones upstream keeps in the system (`access`, `storage`, `utils`,
+  `types`, `shared-objects`, `import-utils`) stay in `server/lib/drive/`, and so does the fork's `shared-drives.ts`,
+  because `access.ts` and the account code use it. `DriveUploadSource` moved to `server/lib/drive-client/` (upstream's
+  `src/lib/drive-client`) because the Takeout importer uses it.
+- **Registers.** `src/index.ts` registers upstream's entries: the daily trash retention (`app.jobs`, no longer in
+  `dailyJobs`), `data.cleanup`, and `user.deleted`/`user.transferred` through `server/lib/accounts/app-cleanup.ts`
+  (Drive's part only; the other apps add theirs). `purgeAccount` and `transferAccountData` no longer touch Drive.
+  With Drive switched off (phase 2), a purged account's Drive objects stay in R2, as upstream.
+- **Screens.** `app/` holds the Drive page, the public `/d/[token]` page, Admin → Shared drives (`/shared-drives`),
+  `components/drive/*` (still auto-registered as `Drive*`, so the dashboard layout's `DriveNav` resolves while Drive
+  is built), `utils/drive/*` and `types/drive/*`. Layer files import each other relatively; `~/` still means the
+  system's `app/`.
+- **Not yet:** `tables`, `files` and the baseline migration (they wait for the shared baseline script), and the Admin
+  nav link to Shared drives, which stays in the system's admin menu.
 
 ## Following upstream
 
