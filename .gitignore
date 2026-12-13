@@ -17,3 +17,4 @@ playwright-report
 packages/plugin-sdk/src/host/
 server/generated/
 packages/*/.guard
+packages/*/server/api/

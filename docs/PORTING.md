@@ -794,6 +794,12 @@ How it is built here:
   layers of the apps in the build (`resolvePlugins().layers`). An app's pages, components and composables go in
   its layer's `app/`, its server code in `src/` as upstream has it. In phase 1 they are empty: everything still
   lives in the system layer.
+- **App routes.** An app package moves its handlers to `src/routes/...` with upstream's `src/routes.ts` (a default
+  export mapping each path under `/api` to a route module). `bun run routes:generate` reads that map and writes
+  gitignored stubs into the package's own `server/api/`, mounted with `defineNextRoute` like the system's. Nuxt scans
+  a layer's `server/` only when the layer is extended, so an app left out of the build brings no routes. Package
+  code keeps upstream's `next/server` and `next/headers` imports: nuxt.config.ts and vitest alias them to
+  `server/lib/http/next-compat.ts`, and `port.mjs` leaves them alone under `packages/`.
 - **Resolver.** `scripts/resolve-plugins.mjs` (the fork's own) reads `packages/` and `mailflare.config.json`,
   validates the manifests with upstream's `scripts/resolve-plugins-utils.mjs` (requires, uses, version ranges, SDK
   range, table claims, at least one app), checks each package's imports (an isolated app may import only the SDK;

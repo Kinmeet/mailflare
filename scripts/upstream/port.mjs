@@ -164,7 +164,9 @@ function rewriteImports(file) {
 		.replace(/(["'])@\/plugins\//g, "$1#plugins/")
 		// Packages reach upstream's src/ by relative path; here the server code is under server/.
 		.replace(/(["'](?:\.\.\/)+)src\/(lib|db)\//g, "$1server/$2/")
-		.replace(/"next\/(server|headers)"/g, '"#lib/http/next-compat"');
+		// Packages keep upstream's `next/server` and `next/headers`: nuxt.config.ts and vitest alias them to the shim,
+		// and an isolated app may not import `#lib`.
+		.replace(/"next\/(server|headers)"/g, file.startsWith("packages/") ? '"next/$1"' : '"#lib/http/next-compat"');
 	if (after !== before) writeFileSync(file, after);
 }
 

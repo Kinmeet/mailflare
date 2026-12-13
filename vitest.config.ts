@@ -14,6 +14,8 @@ export default defineConfig({
       '#db': r('./server/db'),
       '#handlers': r('./server/handlers'),
       '#plugins': r('./server/generated/plugins'),
+      'next/server': r('./server/lib/http/next-compat.ts'),
+      'next/headers': r('./server/lib/http/next-compat.ts'),
       'cloudflare:workers': r('./tests/unit/helpers/cloudflare-workers.mjs'),
       'nitropack/runtime': r('./tests/unit/helpers/nitropack-runtime.mjs'),
       'better-sqlite3': r('./tests/unit/helpers/better-sqlite3.mjs'),

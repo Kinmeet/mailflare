@@ -61,6 +61,9 @@ export default defineNuxtConfig({
     '#handlers': r('./server/handlers'),
     // Upstream's src/plugins/generated*: what scripts/resolve-plugins.mjs chose for this build.
     '#plugins': r('./server/generated/plugins'),
+    // App packages keep upstream's Next.js imports; these are the fork's stand-ins (docs/PORTING.md, "Apps and plugins").
+    'next/server': r('./server/lib/http/next-compat.ts'),
+    'next/headers': r('./server/lib/http/next-compat.ts'),
   },
 
   hub: {
