@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-only",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "bun run prepare:gen && nuxt dev",
     "build": "bun run prepare:gen && nuxt build",
@@ -19,10 +22,12 @@
     "db:snapshot": "node scripts/db-snapshot.mjs",
     "db:bundle": "node scripts/generate-migration-bundle.mjs && node scripts/generate-docs-bundle.mjs",
     "routes:generate": "node scripts/generate-route-stubs.mjs",
-    "prepare:gen": "bun run db:bundle && bun run routes:generate",
+    "prepare:gen": "bun run db:bundle && bun run routes:generate && bun run sdk:host && bun run plugins:resolve",
     "seed:local": "node scripts/seed-local.mjs",
     "auth:recovery-link": "node scripts/passkey-recovery-link.mjs",
-    "vapid:generate": "node scripts/generate-vapid-keys.mjs"
+    "vapid:generate": "node scripts/generate-vapid-keys.mjs",
+    "plugins:resolve": "node scripts/resolve-plugins.mjs",
+    "sdk:host": "node scripts/generate-sdk-host.mjs"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.102",
@@ -30,6 +35,14 @@
     "@ai-sdk/openai-compatible": "^3.0.90",
     "@dagrejs/dagre": "^3.1.3",
     "@internationalized/date": "^3.12.4",
+    "@mailflare/plugin-app-booking": "workspace:*",
+    "@mailflare/plugin-app-calendar": "workspace:*",
+    "@mailflare/plugin-app-calls": "workspace:*",
+    "@mailflare/plugin-app-contacts": "workspace:*",
+    "@mailflare/plugin-app-drive": "workspace:*",
+    "@mailflare/plugin-app-email": "workspace:*",
+    "@mailflare/plugin-app-launcher": "workspace:*",
+    "@mailflare/plugin-sdk": "workspace:*",
     "@modelcontextprotocol/server": "^2.4.0",
     "@nuxt/ui": "^4.12.0",
     "@nuxthub/core": "^0.10.12",

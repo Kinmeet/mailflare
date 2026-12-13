@@ -1,0 +1,61 @@
+{
+	"name": "@mailflare/plugin-app-email",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"mailflare": {
+		"id": "app-email",
+		"name": "Email",
+		"description": "Mailboxes, sending and receiving, the inbox, composer and mail settings.",
+		"kind": "app",
+		"legacy": true,
+		"required": false,
+		"requires": {},
+		"uses": {
+			"app-contacts": "^1.0.0",
+			"app-drive": "^1.0.0"
+		},
+		"mailflare": ">=0.5.0",
+		"capabilities": [],
+		"app": {
+			"href": "/inbox",
+			"labelKey": "apps.email",
+			"menu": true,
+			"order": 10,
+			"routes": [
+				"messages",
+				"send",
+				"drafts",
+				"folders",
+				"mailboxes",
+				"follow-ups",
+				"templates",
+				"subscriptions",
+				"jmap",
+				"well-known/jmap"
+			],
+			"pages": [
+				"/inbox",
+				"/sent",
+				"/drafts",
+				"/archived",
+				"/spam",
+				"/trash",
+				"/starred",
+				"/snoozed",
+				"/scheduled",
+				"/promotions",
+				"/folders",
+				"/labels"
+			]
+		},
+		"sdk": "^1.0.0",
+		"isolated": true
+	},
+	"dependencies": {
+		"@mailflare/plugin-sdk": "workspace:*"
+	}
+}

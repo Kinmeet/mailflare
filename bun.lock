@@ -10,6 +10,14 @@
         "@ai-sdk/openai-compatible": "^3.0.90",
         "@dagrejs/dagre": "^3.1.3",
         "@internationalized/date": "^3.12.4",
+        "@mailflare/plugin-app-booking": "workspace:*",
+        "@mailflare/plugin-app-calendar": "workspace:*",
+        "@mailflare/plugin-app-calls": "workspace:*",
+        "@mailflare/plugin-app-contacts": "workspace:*",
+        "@mailflare/plugin-app-drive": "workspace:*",
+        "@mailflare/plugin-app-email": "workspace:*",
+        "@mailflare/plugin-app-launcher": "workspace:*",
+        "@mailflare/plugin-sdk": "workspace:*",
         "@modelcontextprotocol/server": "^2.4.0",
         "@nuxt/ui": "^4.12.0",
         "@nuxthub/core": "^0.10.12",
@@ -58,6 +66,59 @@
         "vue-tsc": "^3.3.14",
         "wrangler": "^4.160.1",
       },
+    },
+    "packages/plugin-app-booking": {
+      "name": "@mailflare/plugin-app-booking",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-calendar": {
+      "name": "@mailflare/plugin-app-calendar",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-calls": {
+      "name": "@mailflare/plugin-app-calls",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-contacts": {
+      "name": "@mailflare/plugin-app-contacts",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-drive": {
+      "name": "@mailflare/plugin-app-drive",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-email": {
+      "name": "@mailflare/plugin-app-email",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-app-launcher": {
+      "name": "@mailflare/plugin-app-launcher",
+      "version": "1.0.0",
+      "dependencies": {
+        "@mailflare/plugin-sdk": "workspace:*",
+      },
+    },
+    "packages/plugin-sdk": {
+      "name": "@mailflare/plugin-sdk",
+      "version": "1.0.0",
     },
   },
   "trustedDependencies": [
@@ -394,6 +455,22 @@
     "@keyv/serialize": ["@keyv/serialize@1.1.1", "", {}, "sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA=="],
 
     "@levischuck/tiny-cbor": ["@levischuck/tiny-cbor@0.2.11", "", {}, "sha512-llBRm4dT4Z89aRsm6u2oEZ8tfwL/2l6BwpZ7JcyieouniDECM5AqNgr/y08zalEIvW3RSK4upYyybDcmjXqAow=="],
+
+    "@mailflare/plugin-app-booking": ["@mailflare/plugin-app-booking@workspace:packages/plugin-app-booking"],
+
+    "@mailflare/plugin-app-calendar": ["@mailflare/plugin-app-calendar@workspace:packages/plugin-app-calendar"],
+
+    "@mailflare/plugin-app-calls": ["@mailflare/plugin-app-calls@workspace:packages/plugin-app-calls"],
+
+    "@mailflare/plugin-app-contacts": ["@mailflare/plugin-app-contacts@workspace:packages/plugin-app-contacts"],
+
+    "@mailflare/plugin-app-drive": ["@mailflare/plugin-app-drive@workspace:packages/plugin-app-drive"],
+
+    "@mailflare/plugin-app-email": ["@mailflare/plugin-app-email@workspace:packages/plugin-app-email"],
+
+    "@mailflare/plugin-app-launcher": ["@mailflare/plugin-app-launcher@workspace:packages/plugin-app-launcher"],
+
+    "@mailflare/plugin-sdk": ["@mailflare/plugin-sdk@workspace:packages/plugin-sdk"],
 
     "@mapbox/node-pre-gyp": ["@mapbox/node-pre-gyp@2.0.3", "", { "dependencies": { "consola": "^3.2.3", "detect-libc": "^2.0.0", "https-proxy-agent": "^7.0.5", "node-fetch": "^2.6.7", "nopt": "^8.0.0", "semver": "^7.5.3", "tar": "^7.4.0" }, "bin": { "node-pre-gyp": "bin/node-pre-gyp" } }, "sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg=="],
 

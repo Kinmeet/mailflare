@@ -13,6 +13,7 @@ export default defineConfig({
       '#lib': r('./server/lib'),
       '#db': r('./server/db'),
       '#handlers': r('./server/handlers'),
+      '#plugins': r('./server/generated/plugins'),
       'cloudflare:workers': r('./tests/unit/helpers/cloudflare-workers.mjs'),
       'nitropack/runtime': r('./tests/unit/helpers/nitropack-runtime.mjs'),
       'better-sqlite3': r('./tests/unit/helpers/better-sqlite3.mjs'),

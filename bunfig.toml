@@ -1,0 +1,4 @@
+[install]
+# Hoisted node_modules, as before the packages/ workspaces: with workspaces bun would default to isolated
+# installs, which hide the transitive dependencies the server imports (saxes, tldts, nitropack).
+linker = "hoisted"

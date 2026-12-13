@@ -1,4 +1,5 @@
 import { runAccountRetention } from "#lib/accounts/deletion";
+import { runAppJobs } from "#lib/apps/registers";
 import { runAgentMaintenance } from "#lib/agent/maintenance";
 import { purgeExpiredAuthRows } from "#lib/auth/purge";
 import { runScheduledDatabaseBackup } from "#lib/backups/runner";
@@ -42,6 +43,9 @@ export function frequentJobs(env: CloudflareEnv, now: Date): ScheduledJob[] {
 		{ name: "DAV change retention", run: () => runDavChangeRetention(env, now) },
 		// Seeds the address book from existing contacts in slices (one step of 24 contacts per run, only while the switch is on); the budget assumes one run per five minutes.
 		{ name: "DAV contact seeding", run: () => runContactSeeding(env), everyFiveMinutes: true },
+		// Recurring tasks the apps register (`app.jobs`); only apps that are built and on run.
+		{ name: "App jobs", run: () => runAppJobs(env, now, "frequent") },
+		{ name: "App jobs (every five minutes)", run: () => runAppJobs(env, now, "spaced"), everyFiveMinutes: true },
 	];
 }
 
@@ -57,6 +61,7 @@ export function dailyJobs(env: CloudflareEnv, now: Date): ScheduledJob[] {
 		{ name: "Raw mail sweep", run: () => sweepOrphanedRawMail(env, now) },
 		{ name: "JMAP query cache prune", run: () => pruneJmapQueryCache(env, now) },
 		{ name: "Query planner statistics", run: () => refreshPlannerStatistics(env) },
+		{ name: "App daily jobs", run: () => runAppJobs(env, now, "daily") },
 	];
 }
 
