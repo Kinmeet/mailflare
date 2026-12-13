@@ -1,0 +1,37 @@
+{
+	"name": "@mailflare/plugin-app-calls",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"mailflare": {
+		"id": "app-calls",
+		"name": "Calls",
+		"description": "Voice and video calls. Start one now or add one to a calendar event.",
+		"kind": "app",
+		"legacy": false,
+		"requires": {},
+		"uses": {},
+		"mailflare": ">=0.5.0",
+		"capabilities": [],
+		"app": {
+			"href": "/calls",
+			"labelKey": "videoCalls.title",
+			"menu": true,
+			"order": 60,
+			"routes": [
+				"calls"
+			],
+			"pages": [
+				"/calls"
+			]
+		},
+		"sdk": "^1.0.0",
+		"isolated": true
+	},
+	"dependencies": {
+		"@mailflare/plugin-sdk": "workspace:*"
+	}
+}

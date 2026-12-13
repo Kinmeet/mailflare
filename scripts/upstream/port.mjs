@@ -34,7 +34,20 @@ const PATH_MAP = [
 	["drizzle/migrations/", "server/db/migrations/sqlite/"],
 	["tests/", "tests/unit/"],
 	["public/", "public/"],
+	// Apps and plugins (upstream 0.6.0): the packages keep upstream's layout, app packages are also Nuxt layers.
+	["packages/", "packages/"],
+	["src/plugins/", "server/generated/plugins/"],
+	["scripts/resolve-plugins-utils.mjs", "scripts/resolve-plugins-utils.mjs"],
 ];
+
+/**
+ * Upstream migrations the fork already has under another name, because Drizzle Kit generated them here
+ * (Matt's rule: migrations are generated, not copied). Their schema changes are in server/db/schema already.
+ */
+const PORTED_AS = {
+	"drizzle/migrations/0120_add_plugins.sql": "server/db/migrations/sqlite/20261213212035_add_plugins",
+	"drizzle/migrations/0121_add_meeting_links.sql": "server/db/migrations/sqlite/20261213212041_add_meeting_links",
+};
 
 /** Upstream paths that are not ported at all (dropped features, other dialects, generated files). */
 const IGNORED = [
@@ -47,10 +60,27 @@ const IGNORED = [
 	/^src\/lib\/migrations\/bundle(-[a-z]+)?\.json$/,
 	/^tests\/e2e\//,
 	/^(package(-lock)?\.json|bun\.lockb?|tsconfig\.json|next\.config\.|vite\.config\.|wrangler\.|\.github\/)/,
+	// Plugins for other hosts, databases and mail providers (CLAUDE.md: Cloudflare only).
+	/^packages\/plugin-(db-(?!d1\/)[^/]+|email-(resend|ses|smtp|imap)|calls-jitsi)\//,
+	// Other dialects of a plugin's migrations, and generated files: the SDK host facades and the resolver's output.
+	/^packages\/[^/]+\/migrations\/(pg|mysql)\//,
+	/^packages\/plugin-sdk\/src\/host\//,
+	/^src\/plugins\/(generated[^/]*|catalog\.json)$/,
+	// Plugins downloaded from GitHub at build time: the fork builds only its own packages.
+	/^(external\/|scripts\/fetch-plugins)/,
+	// React and Docker-only parts of the plugin SDK (`./ui`, `./aws`), and mail connectors until Email moves.
+	/^packages\/plugin-sdk\/src\/(ui(-types\.d)?\.ts|aws\.ts)$/,
 ];
 
 /** Upstream paths whose changes need a hand port: the React UI and the Worker entry. */
-const MANUAL = [/^src\/app\/(?!api\/|jmap\/|mcp\/|\.well-known\/)/, /^src\/(components|hooks)\//, /^worker(-utils)?\.ts$/, /^env\.d\.ts$/];
+const MANUAL = [
+	/^src\/app\/(?!api\/|jmap\/|mcp\/|\.well-known\/)/, /^src\/(components|hooks)\//, /^worker(-utils)?\.ts$/, /^env\.d\.ts$/,
+	// Screens of the apps and plugins (React; Vue under each layer's app/ here), and the manifests, which differ on purpose
+	// (workspace dependencies, table claims arrive with each app's phase).
+	/^packages\/[^/]+\/src\/.*\.tsx$/, /^packages\/[^/]+\/package\.json$/, /^src\/plugins\//,
+	// The fork's own resolver, SDK host generator and plugin list (in-repo packages only, layers, aliases).
+	/^scripts\/(resolve-plugins|generate-sdk-host)\.mjs$/, /^mailflare\.config\.json$/,
+];
 
 function gitRaw(...args) {
 	return execFileSync("git", args, { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
@@ -91,7 +121,8 @@ function classify(from, to) {
 	const result = { auto: [], manual: [], ignored: [], unmapped: [], dropped: [] };
 	for (const row of rows) {
 		const [status, path] = row.split("\t");
-		if (IGNORED.some((pattern) => pattern.test(path))) result.ignored.push(`${status} ${path}`);
+		if (PORTED_AS[path]) result.ignored.push(`${status} ${path} (ported as ${PORTED_AS[path]})`);
+		else if (IGNORED.some((pattern) => pattern.test(path))) result.ignored.push(`${status} ${path}`);
 		else if (MANUAL.some((pattern) => pattern.test(path))) result.manual.push(`${status} ${path}`);
 		else {
 			const target = mapPath(path);
@@ -130,6 +161,9 @@ function rewriteImports(file) {
 		.replace(/(["'])@\/db(["'/])/g, "$1#db$2")
 		.replace(/(["'])@\/lib\//g, "$1#lib/")
 		.replace(/(["'])@\/app\/api\//g, "$1#handlers/api/")
+		.replace(/(["'])@\/plugins\//g, "$1#plugins/")
+		// Packages reach upstream's src/ by relative path; here the server code is under server/.
+		.replace(/(["'](?:\.\.\/)+)src\/(lib|db)\//g, "$1server/$2/")
 		.replace(/"next\/(server|headers)"/g, '"#lib/http/next-compat"');
 	if (after !== before) writeFileSync(file, after);
 }

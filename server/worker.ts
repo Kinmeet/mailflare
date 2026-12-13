@@ -20,6 +20,7 @@ import {
 import { processOutboundQueue, type OutboundQueueMessage } from "#lib/email/send";
 import {
 	isImportJobMessage,
+	isPluginJobMessage,
 	isInboundQueueMessage,
 	isWebhookRetryMessage,
 	settleInboundFailure,
@@ -28,6 +29,7 @@ import {
 } from "./worker/utils";
 import { runWithD1Session } from "#lib/d1-session-context";
 import { processImportJob } from "#lib/import/jobs";
+import { processPluginJob } from "#lib/plugins/host";
 import { processWebhookRetry, type WebhookRetryMessage } from "#lib/email/webhooks";
 import { resolveIncomingMail, forwardMessage } from "#lib/email/incoming";
 import { createBatchBudget } from "#lib/deliverability/ingest";
@@ -176,6 +178,8 @@ export default {
 					await processWebhookRetry(env, msg.body as WebhookRetryMessage);
 				} else if (isImportJobMessage(msg.body)) {
 					await processImportJob(env, { ...msg.body, attempt: msg.attempts });
+				} else if (isPluginJobMessage(msg.body)) {
+					await processPluginJob(env, msg.body);
 				} else if (typeof msg.body === "object" && msg.body !== null && (msg.body as { kind?: unknown }).kind === "email.scheduled") {
 					await processOutboundQueue(env, msg.body as OutboundQueueMessage);
 				} else {

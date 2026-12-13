@@ -1932,6 +1932,60 @@ export const importJobs = sqliteTable("import_jobs", {
 	finishedAt: timestamp("finished_at"),
 }, (t) => [index("import_jobs_user_idx").on(t.userId, t.createdAt), index("import_jobs_status_idx").on(t.status, t.updatedAt)]);
 
+/** Runtime state of a plugin: whether it runs, and the admin's explicit wish to have it in or out of the build. */
+export const pluginStates = sqliteTable("plugin_states", {
+	pluginId: text("plugin_id").primaryKey(),
+	enabled: bool("enabled").notNull().default(true),
+	/** The version whose install hook last ran. */
+	installedVersion: text("installed_version"),
+	choice: text("choice", { enum: ["install", "remove"] }),
+	choiceBy: text("choice_by"),
+	choiceSurface: text("choice_surface"),
+	choiceAt: timestamp("choice_at"),
+	updatedAt: timestamp("updated_at").notNull().$defaultFn(() => new Date()),
+});
+
+/** Generic storage for plugins that do not need their own tables. `id` is `<plugin>/<collection>/<record>`. */
+export const pluginRecords = sqliteTable("plugin_records", {
+	id: text("id").primaryKey(),
+	pluginId: text("plugin_id").notNull(),
+	collection: text("collection").notNull(),
+	recordId: text("record_id").notNull(),
+	data: text("data").notNull(),
+	indexKey: text("index_key"),
+	sortValue: integer("sort_value"),
+	updatedAt: timestamp("updated_at").notNull().$defaultFn(() => new Date()),
+}, (t) => [
+	index("plugin_records_key_idx").on(t.pluginId, t.collection, t.indexKey, t.sortValue),
+	index("plugin_records_sort_idx").on(t.pluginId, t.collection, t.sortValue),
+]);
+
+/**
+ * A video room made for a calendar event by the Calls app. `request_id` is chosen by the caller and survives
+ * retries, so asking again after a time-out finds this row instead of making a second room. `event_id` is not a
+ * foreign key: the room stays readable (and can be cancelled again) if its event is gone.
+ */
+export const meetingLinks = sqliteTable("meeting_links", {
+	id: text("id").primaryKey(),
+	userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+	eventId: text("event_id").notNull(),
+	requestId: text("request_id").notNull(),
+	provider: text("provider").notNull(),
+	providerRoomId: text("provider_room_id"),
+	joinUrl: text("join_url"),
+	status: text("status", { enum: ["pending", "ready", "failed", "cancelled"] }).notNull().default("pending"),
+	error: text("error"),
+	/** The event's invitations wait for the room: set when creating it failed, cleared once they went out. */
+	invitesHeld: bool("invites_held").notNull().default(false),
+	startsAt: timestamp("starts_at").notNull(),
+	endsAt: timestamp("ends_at").notNull(),
+	createdAt: timestamp("created_at").notNull().$defaultFn(() => new Date()),
+	updatedAt: timestamp("updated_at").notNull().$defaultFn(() => new Date()),
+}, (t) => [
+	uniqueIndex("meeting_links_request_idx").on(t.userId, t.requestId),
+	index("meeting_links_event_idx").on(t.eventId),
+]);
+
 export const schema = {
 	users,
 	domains,
@@ -1976,6 +2030,9 @@ export const schema = {
 	agentConversations,
 	agentChatMessages,
 	mcpCredentials,
+	pluginStates,
+	pluginRecords,
+	meetingLinks,
 	agentJobs,
 	agentDraftMetadata,
 	agentSendApprovals,

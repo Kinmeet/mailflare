@@ -14,6 +14,12 @@ interface CloudflareEnv {
 	AI_API_KEY?: string;
 	/** Encrypts saved MCP tokens (at least 16 characters). Without it they are stored in plain text after a warning. */
 	MCP_ENCRYPTION_KEY?: string;
+	/** Encrypts secret plugin settings (AES-256-GCM); MCP_ENCRYPTION_KEY is used when unset. */
+	PLUGIN_ENCRYPTION_KEY?: string;
+	/** The From address of system mail (password resets), e.g. `Mailflare <no-reply@example.com>`. */
+	SYSTEM_EMAIL_FROM?: string;
+	/** Overrides SYSTEM_EMAIL_FROM for mail sent through Cloudflare. */
+	CF_SYSTEM_EMAIL_FROM?: string;
 	/** Secret that unlocks /backup-recovery when a restore was interrupted. */
 	BACKUP_RECOVERY_SECRET?: string;
 	// The outbound queue also carries webhook retries and import job chunks so that scheduled redelivery needs no extra binding.
@@ -21,6 +27,7 @@ interface CloudflareEnv {
 		| import("../../server/lib/email/send").OutboundQueueMessage
 		| import("../../server/lib/email/webhooks").WebhookRetryMessage
 		| import("../../server/lib/import/jobs-types").ImportJobMessage
+		| import("../../server/lib/plugins/jobs-types").PluginJobMessage
 	>;
 	ASSETS: Fetcher;
 	IMAGES: ImagesBinding;

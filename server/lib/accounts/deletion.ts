@@ -3,6 +3,7 @@ import { getDb } from "#db";
 import { calendarEvents, domains, driveItems, mailboxes, messageAttachments, messages, sessions, users } from "#db/schema";
 import { canManageDomains, canManageUsers, isPrimaryAdmin } from "#lib/auth/admin";
 import type { SessionUser } from "#lib/auth/types";
+import { emitAccountEvent } from "#lib/apps/registers";
 import { deleteDriveItems } from "#lib/drive/access";
 import { driveObjectKey } from "#lib/drive/utils";
 import { newId } from "#lib/ids";
@@ -40,6 +41,9 @@ export async function transferAccountData(env: CloudflareEnv, fromId: string, fr
 		await db.update(driveItems).set({ ownerId: toId }).where(and(eq(driveItems.ownerId, fromId), isNull(driveItems.uploadId)));
 	}
 	await db.update(calendarEvents).set({ userId: toId }).where(eq(calendarEvents.userId, fromId));
+	// Apps that live in their packages hand over their own data (upstream fires only this; the Drive and calendar
+	// steps above move into Drive and Calendar in their phases). A failing app is listed, never thrown.
+	await emitAccountEvent(env, "user.transferred", { userId: fromId, fromName, toUserId: toId });
 }
 
 /**
@@ -106,6 +110,10 @@ export async function restoreAccount(env: CloudflareEnv, actor: SessionUser, id:
 
 async function purgeAccount(env: CloudflareEnv, account: typeof users.$inferSelect): Promise<void> {
 	const db = getDb(env);
+	// Each app cleans up what only it owns, before the rows it looks them up by go away. A failure is recorded and
+	// never stops the purge: the account must stay deletable whatever one app does. Until an app moves into its
+	// package (docs/PORTING.md, "Apps and plugins"), its clean-up below still runs here.
+	await emitAccountEvent(env, "user.deleted", { userId: account.id });
 	const owned = await db.select().from(mailboxes).where(eq(mailboxes.userId, account.id));
 	for (const mailbox of owned) {
 		try {

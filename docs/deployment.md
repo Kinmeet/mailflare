@@ -67,6 +67,8 @@ Paste only the token secret: no `Bearer`, not the token id.
 | `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_PRIVATE_KEY` | secrets | Native push to the iOS app straight to Apple |
 | `APNS_RELAY_URL` | variable | Native push through a relay instead |
 | `SPAMHAUS_DQS_KEY`, `ABUSECH_AUTH_KEY` | secrets | Spam lookups (also settable under Admin → Spam filter) |
+| `SYSTEM_EMAIL_FROM` | variable | The sender of system mail such as password resets, for example `Flytower <no-reply@flytower.dev>`; its domain must send through Cloudflare. Without it the first admin mailbox on a sending domain is used, and with the Email app off nothing is sent. `CF_SYSTEM_EMAIL_FROM` overrides it |
+| `PLUGIN_ENCRYPTION_KEY` | secret | Encrypts secret plugin settings (at least 16 characters; `MCP_ENCRYPTION_KEY` is used when unset) |
 
 Generate VAPID keys once with `bun run vapid:generate` and keep them: changing them invalidates
 every browser's push subscription. Variables set in the dashboard are overwritten by the next

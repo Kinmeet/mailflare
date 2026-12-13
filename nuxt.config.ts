@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getSecurityHeaders } from './server/lib/security/headers'
+import { resolvePlugins } from './scripts/resolve-plugins.mjs'
 
 // Mailflare on Nuxt, deployed as a single Cloudflare Worker.
 // A port of upstream Mailflare (Next.js); see README.md and docs/.
@@ -16,6 +17,9 @@ const PREVIEW_CACHE_NAMESPACE_ID = '62a063fafcc846dfaad838866e96a347'
 const r = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineNuxtConfig({
+  // Each app in packages/plugin-app-* is a Nuxt layer, built only when mailflare.config.json includes the app
+  // (scripts/resolve-plugins.mjs; docs/PORTING.md, "Apps and plugins").
+  extends: resolvePlugins().layers,
   compatibilityDate: '2026-11-01',
   future: { compatibilityVersion: 4 },
   modules: ['@nuxthub/core', '@nuxt/ui', '@nuxt/eslint', '@nuxtjs/turnstile', '@nuxt/a11y'],
@@ -55,6 +59,8 @@ export default defineNuxtConfig({
     '#lib': r('./server/lib'),
     '#db': r('./server/db'),
     '#handlers': r('./server/handlers'),
+    // Upstream's src/plugins/generated*: what scripts/resolve-plugins.mjs chose for this build.
+    '#plugins': r('./server/generated/plugins'),
   },
 
   hub: {
