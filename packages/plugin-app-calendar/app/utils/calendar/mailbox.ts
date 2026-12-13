@@ -1,7 +1,7 @@
 // The mailbox invitations are sent from: the one selected in the mailbox switcher (upstream's
 // MailboxProvider keeps its id in localStorage), else the primary, else the first.
 import type { CalendarMailbox } from '~/types/calendar'
-import { SELECTED_MAILBOX_STORAGE_KEY } from './calendar'
+import { SELECTED_MAILBOX_STORAGE_KEY } from '~/utils/calendar/calendar'
 
 export async function loadSelectedMailbox(): Promise<CalendarMailbox | null> {
   const data = await api<{ mailboxes?: CalendarMailbox[] }>('/api/mailboxes')
