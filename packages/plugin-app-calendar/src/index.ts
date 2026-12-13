@@ -11,4 +11,7 @@ export default definePlugin({
 	name: "Calendar",
 	description: "Calendar, invitations, feeds and reminders.",
 	capabilities: [],
+	registers: {
+		"dav.areas": [{ area: "calendars", load: async () => (await import("./dav/area")).default }],
+	},
 });

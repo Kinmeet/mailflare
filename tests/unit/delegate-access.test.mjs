@@ -14,7 +14,7 @@ await build({
 			export { SqliteDatabase } from "./tests/unit/helpers/sqlite-database.mjs";
 			export { applyMigrations } from "./tests/unit/helpers/migrate.mjs";
 			export { createSession, getUserFromSession } from "./server/lib/auth/session.ts";
-			export * as contactsRoute from "./server/handlers/api/contacts/route.ts";
+			export * as contactsRoute from "./packages/plugin-app-contacts/src/routes/contacts.ts";
 			export * as messageRoute from "./server/handlers/api/messages/[messageId]/route.ts";
 			export * as threadRoute from "./server/handlers/api/messages/[messageId]/thread/route.ts";
 			export { createMailflareMcpHandler } from "./server/lib/mcp/server.ts";

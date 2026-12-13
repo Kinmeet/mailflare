@@ -9,7 +9,7 @@ const D1_MAX_PARAMS = 100;
 const { app, newDatabase } = await loadApp("d1-param-budget", `
 	export { emailGet, threadGet } from "./server/lib/jmap/emails.ts";
 	export { currentChangeScope, emailChangesSince, threadChangesSince } from "./server/lib/jmap/changes.ts";
-	export { addressesSeenInMailbox } from "./server/handlers/api/contacts/utils.ts";
+	export { addressesSeenInMailbox } from "./packages/plugin-app-contacts/src/routes/utils.ts";
 	export { draftsVisibleTo, DRAFT_FILTER_PARAMS } from "./server/lib/email/draft-access.ts";
 	export { messages } from "./server/db/schema/index.ts";
 `);

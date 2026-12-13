@@ -14,7 +14,7 @@ const { app, newDatabase } = await loadApp("draft-writes", `
 	export * as status from "./server/handlers/api/messages/[messageId]/status/route.ts";
 	export * as read from "./server/handlers/api/messages/[messageId]/read/route.ts";
 	export * as drafts from "./server/handlers/api/drafts/route.ts";
-	export { addressesSeenInMailbox } from "./server/handlers/api/contacts/utils.ts";
+	export { addressesSeenInMailbox } from "./packages/plugin-app-contacts/src/routes/utils.ts";
 `, { mocks });
 
 const seed = `${sharedMailboxSeed("full_access")}

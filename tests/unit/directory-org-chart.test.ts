@@ -1,6 +1,6 @@
-// Fork-only: the org chart trees (app/utils/directory/org-chart.ts).
+// Fork-only: the org chart trees (packages/plugin-app-contacts/app/utils/directory/org-chart.ts).
 import { describe, expect, test } from 'vitest'
-import { ancestorKeysOf, buildReportingTree, buildTeamsTree, keysToDepth, layoutTree } from '../../app/utils/directory/org-chart'
+import { ancestorKeysOf, buildReportingTree, buildTeamsTree, keysToDepth, layoutTree } from '../../packages/plugin-app-contacts/app/utils/directory/org-chart'
 
 const person = (id: string, managerId: string | null = null) => ({ id, name: id.toUpperCase(), email: `${id}@one.test`, title: null, department: null, hasAvatar: false, managerId })
 const people = [person('ann'), person('ben', 'ann'), person('cat', 'ann'), person('dan', 'ben'), person('eve')]

@@ -16,10 +16,10 @@ await build({
 			export { clearDavEnabledCache } from "./server/lib/dav/settings.ts";
 			export { generateAppPassword } from "./server/lib/api-keys.ts";
 			export { clearApiKeyVerificationCache } from "./server/lib/api/find-api-key.ts";
-			export { respondCalendar } from "./server/lib/dav/reports.ts";
-			export { listCalendar, withOverrides } from "./server/lib/dav/calendar-store.ts";
+			export { respondCalendar } from "./packages/plugin-app-calendar/src/dav/area.ts";
+			export { listCalendar, withOverrides } from "./packages/plugin-app-calendar/src/dav/calendar-store.ts";
 			export { NS } from "./server/lib/dav/common.ts";
-			export { rowsHash } from "./server/lib/dav/calendar-merge.ts";
+			export { rowsHash } from "./packages/plugin-app-calendar/src/dav/calendar-merge.ts";
 			export { isConsistentRepeat } from "./server/lib/calendar/repeat-fields.ts";
 			export { SqliteDatabase } from "./tests/unit/helpers/sqlite-database.mjs";
 			export { applyMigrations } from "./tests/unit/helpers/migrate.mjs";

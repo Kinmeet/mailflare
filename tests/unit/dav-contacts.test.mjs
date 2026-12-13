@@ -18,8 +18,8 @@ await build({
 			export { clearApiKeyVerificationCache } from "./server/lib/api/find-api-key.ts";
 			export { SqliteDatabase } from "./tests/unit/helpers/sqlite-database.mjs";
 			export { applyMigrations } from "./tests/unit/helpers/migrate.mjs";
-			export { mirrorContactSaved, mirrorContactDeleted } from "./server/lib/dav/contact-hooks.ts";
-			export { seedStep, runContactSeeding, SEED_CHUNK, clearSeedingCache } from "./server/lib/dav/contact-seed.ts";
+			export { mirrorContactSaved, mirrorContactDeleted } from "./packages/plugin-app-contacts/src/dav/contact-hooks.ts";
+			export { seedStep, runContactSeeding, SEED_CHUNK, clearSeedingCache } from "./packages/plugin-app-contacts/src/dav/contact-seed.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "dav-contacts-entry.ts",
