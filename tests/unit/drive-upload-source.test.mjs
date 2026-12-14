@@ -16,7 +16,7 @@ globalThis.authFetch = (...args) => globalThis.__authFetch(...args);
 globalThis.getAuthHeaders = (h) => new Headers(h);
 after(() => { delete globalThis.authFetch; delete globalThis.getAuthHeaders; });
 await build({
-	entryPoints: { u: join(root, "app/utils/drive/drive-upload.ts") },
+	entryPoints: { u: join(root, "packages/plugin-app-drive/app/utils/drive/drive-upload.ts") },
 	outdir: dir, outExtension: { ".js": ".mjs" }, bundle: true, platform: "node", format: "esm", logLevel: "silent",
 });
 const { uploadDriveFile, uploadDriveSource, DriveUploadError } = await import(pathToFileURL(join(dir, "u.mjs")).href);

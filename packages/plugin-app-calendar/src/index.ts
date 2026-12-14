@@ -27,5 +27,8 @@ export default definePlugin({
 		"app.jobs": [
 			{ id: "calendar-reminders", name: "Calendar reminders", schedule: "frequent", run: async ({ env, now }) => (await import("./system/lib/calendar/reminders")).runCalendarReminders(env as CloudflareEnv, now) },
 		],
+		"account.events": [
+			{ id: "calendar-transfer", event: "user.transferred", handler: async ({ env, userId, toUserId }) => (await import("@mailflare/plugin-sdk/host/lib/accounts/app-cleanup")).transferCalendarData(env as CloudflareEnv, userId, toUserId!) },
+		],
 	},
 });

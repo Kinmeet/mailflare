@@ -20,16 +20,16 @@ await build({
 			export { getDriveRole, getDriveItem, getPublicDriveItem } from "./server/lib/drive/access.ts";
 			export { listAccountsForAdmin } from "./server/handlers/api/accounts/utils.ts";
 			export { deleteAccounts } from "./server/lib/accounts/deletion.ts";
-			export * as drivesRoute from "./server/handlers/api/drives/route.ts";
-			export * as driveRoute from "./server/handlers/api/drives/[id]/route.ts";
-			export * as membersRoute from "./server/handlers/api/drives/[id]/members/route.ts";
-			export * as itemsRoute from "./server/handlers/api/drive/items/route.ts";
-			export * as itemRoute from "./server/handlers/api/drive/items/[id]/route.ts";
-			export * as uploadRoute from "./server/handlers/api/drive/upload/route.ts";
-			export * as bulkRoute from "./server/handlers/api/drive/items/bulk/route.ts";
-			export * as foldersRoute from "./server/handlers/api/drive/folders/route.ts";
-			export * as adminDrivesRoute from "./server/handlers/api/shared-drives/route.ts";
-			export * as restoreRoute from "./server/handlers/api/shared-drives/[id]/restore/route.ts";
+			export * as drivesRoute from "./packages/plugin-app-drive/src/routes/drives/route.ts";
+			export * as driveRoute from "./packages/plugin-app-drive/src/routes/drives/[id]/route.ts";
+			export * as membersRoute from "./packages/plugin-app-drive/src/routes/drives/[id]/members/route.ts";
+			export * as itemsRoute from "./packages/plugin-app-drive/src/routes/drive/items/route.ts";
+			export * as itemRoute from "./packages/plugin-app-drive/src/routes/drive/items/[id]/route.ts";
+			export * as uploadRoute from "./packages/plugin-app-drive/src/routes/drive/upload/route.ts";
+			export * as bulkRoute from "./packages/plugin-app-drive/src/routes/drive/items/bulk/route.ts";
+			export * as foldersRoute from "./packages/plugin-app-drive/src/routes/drive/folders/route.ts";
+			export * as adminDrivesRoute from "./packages/plugin-app-drive/src/routes/shared-drives/route.ts";
+			export * as restoreRoute from "./packages/plugin-app-drive/src/routes/shared-drives/[id]/restore/route.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "shared-drives-test-entry.ts",

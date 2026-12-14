@@ -6,7 +6,6 @@ import { runScheduledDatabaseBackup } from "#lib/backups/runner";
 import { runDavChangeRetention } from "#lib/dav/changes";
 import { runDeliverabilityDaily } from "#lib/deliverability/daily";
 import { runDomainDeletions } from "#lib/domains/deletion";
-import { runDriveTrashRetention } from "#lib/drive/retention";
 import { sweepOrphanedRawMail } from "#lib/email/raw-sweeper";
 import { runTrashRetention } from "#lib/email/trash-retention";
 import { runFollowUpReminders } from "#lib/follow-ups/service";
@@ -50,7 +49,6 @@ export function dailyJobs(env: CloudflareEnv, now: Date): ScheduledJob[] {
 		{ name: "Scheduled backup", run: () => runScheduledDatabaseBackup(env, now) },
 		{ name: "Account retention", run: () => runAccountRetention(env, now) },
 		{ name: "Expired auth row purge", run: () => purgeExpiredAuthRows(env, now) },
-		{ name: "Drive trash retention", run: () => runDriveTrashRetention(env, now) },
 		{ name: "JMAP change retention", run: () => runJmapChangeRetention(env, now) },
 		{ name: "Deliverability daily job", run: () => runDeliverabilityDaily(env, now) },
 		{ name: "Raw mail sweep", run: () => sweepOrphanedRawMail(env, now) },

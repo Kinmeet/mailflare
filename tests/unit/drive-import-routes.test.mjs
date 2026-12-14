@@ -14,8 +14,8 @@ await build({
 			export { SqliteDatabase } from "./tests/unit/helpers/sqlite-database.mjs";
 			export { applyMigrations } from "./tests/unit/helpers/migrate.mjs";
 			export { createSession } from "./server/lib/auth/session.ts";
-			export * as foldersRoute from "./server/handlers/api/drive/import/folders/route.ts";
-			export * as filesRoute from "./server/handlers/api/drive/import/files/route.ts";
+			export * as foldersRoute from "./packages/plugin-app-drive/src/routes/drive/import/folders/route.ts";
+			export * as filesRoute from "./packages/plugin-app-drive/src/routes/drive/import/files/route.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "drive-import-routes-entry.ts",
@@ -341,8 +341,9 @@ test("files: clash lookups treat %, _ and ! in names literally and cope with nam
 	counts.length = 0;
 	const result = await files("owner", { files: [request("50%_off!.txt", 5), request("50ab_off!.txt", 5), request(long, 5)] });
 	assert.deepEqual(result.data.results, [{ action: "upload", name: "50%_off! (2).txt" }, { action: "upload", name: "50ab_off! (1).txt" }, { action: "upload", name: `${"x".repeat(247)} (2).txt` }]);
-	// Fork: one more than upstream's 4, for the shared-drive membership lookup in the Drive access checks.
-	assert.ok(counts.length <= 5, `${counts.length} queries`);
+	// Fork: two more than upstream's 4, for the shared-drive membership lookup in the Drive access checks and the
+	// app gate's read of the plugin switches.
+	assert.ok(counts.length <= 6, `${counts.length} queries`);
 });
 
 test("names with invisible characters or in another Unicode form are not accepted from the client", async (t) => {

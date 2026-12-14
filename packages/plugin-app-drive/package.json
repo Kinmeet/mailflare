@@ -4,7 +4,8 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts"
 	},
 	"mailflare": {
 		"id": "app-drive",
@@ -16,6 +17,14 @@
 		"uses": {},
 		"mailflare": ">=0.5.0",
 		"capabilities": [],
+		"tables": [
+			"drive_items",
+			"drive_shares",
+			"drive_upload_parts",
+			"drive_group_shares",
+			"shared_drives",
+			"drive_members"
+		],
 		"app": {
 			"href": "/drive",
 			"labelKey": "account.drive",
@@ -24,14 +33,23 @@
 			"account": "driveEnabled",
 			"routes": [
 				"drive",
+				"drives",
+				"shared-drives",
 				"shared-files",
 				"messages/[messageId]/attachments/[attachmentId]/save-to-drive"
 			],
 			"pages": [
 				"/drive",
-				"/d"
+				"/d",
+				"/shared-drives"
 			]
 		},
+		"files": [
+			{
+				"table": "drive_items",
+				"column": "r2_key"
+			}
+		],
 		"sdk": "^1.0.0",
 		"isolated": true
 	},

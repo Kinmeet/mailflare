@@ -11,7 +11,7 @@ const directory = mkdtempSync(join(project, "node_modules", "drive-cache-test-")
 after(() => rmSync(directory, { recursive: true, force: true }));
 await build({
 	// drive-cache.ts is part of drive-utils.ts here.
-	entryPoints: [join(project, "app/utils/drive/drive-utils.ts")],
+	entryPoints: [join(project, "packages/plugin-app-drive/app/utils/drive/drive-utils.ts")],
 	outfile: join(directory, "drive-cache.mjs"), bundle: true, platform: "node", format: "esm", logLevel: "silent",
 	plugins: [{ name: "mock-auth", setup(builder) {
 		builder.onResolve({ filter: /^~\/utils\/auth-client$/ }, () => ({ path: "auth", namespace: "mock" }));
