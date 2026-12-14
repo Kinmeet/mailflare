@@ -872,8 +872,8 @@ How it is built here:
   suggestions, calendar guests, Settings → Account and MCP `lookup_people` use it whether or not Contacts is built.
   Its tables are claimed by Contacts (`tables`: `contact_details`, `dav_cards`, `directory_settings`,
   `user_profiles`), and the directory code already treats a missing table as "not set up".
-- **Not yet:** the `search_contacts` tool moves to the app's `tools` register once that register exists (the
-  Assistant still gets it from `server/lib/agent/read-tools.ts`).
+- **Tools.** `search_contacts` is the app's `tools` register entry (Assistant only, as upstream), no longer in
+  `server/lib/agent/read-tools.ts`; with Contacts off the Assistant doesn't get it.
 
 ## Following upstream
 
