@@ -13,6 +13,7 @@ const { app, newDatabase } = await loadApp("mcp-approve-send", `export { createM
 	"#lib/agent/tools": `export const EMAIL_TOOL_NAMES = []; export const emailToolDescriptions = { edit_draft: "" }; export const emailToolSchemas = { edit_draft: { shape: {} } }; export const runEmailTool = () => { throw new Error("not under test"); };`,
 	"#lib/agent/edit-draft": `export const editAgentDraft = () => { throw new Error("not under test"); };`,
 	"#lib/calendar/tools": `export const CALENDAR_TOOL_NAMES = []; export const calendarToolDescriptions = {}; export const calendarToolSchemas = {}; export const calendarToolScope = () => "mcp:calendar-read"; export const runCalendarTool = () => { throw new Error("not under test"); };`,
+	"#lib/tools/registry": `export const registerPluginMcpTools = async () => {};`,
 	"./admin-tools": `export const registerAdminMcpTools = () => {};`,
 } });
 
@@ -38,7 +39,7 @@ async function setUp(t, seedSql = seed) {
 	const deliveries = [];
 	env.OUTBOUND_QUEUE = { send: (message) => deliveries.push(message) };
 	const call = async (principalValue, approvalId) => {
-		const server = app.createMailflareMcpHandler(env, principalValue, "https://mailflare.test", "");
+		const server = await app.createMailflareMcpHandler(env, principalValue, "https://mailflare.test", "");
 		const result = await server.tools.get("approve_send")({ mailboxId: "mb-owner", approvalId });
 		return { isError: !!result.isError, data: JSON.parse(result.content[0].text) };
 	};
