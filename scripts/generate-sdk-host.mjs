@@ -8,6 +8,9 @@
  * (`lib/` -> `#lib/`, `db` -> `#db`, `app/api/` -> `#handlers/api/`). React components, hooks and pages have no
  * counterpart here (the app layers carry Vue instead), and modules the fork has not ported yet get no facade; both are
  * listed. The facades are generated (gitignored) and rewritten by `bun run prepare:gen`.
+ *
+ * Fork-only: `host-surface.fork.json` lists the system modules the fork's own features add to the surface (shared drives,
+ * groups, account kinds and so on), so an app that moves into its package keeps reaching them through the SDK too.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -39,7 +42,8 @@ function resolveFile(base) {
 /** `export default` anywhere (or a re-exported default) means the facade must forward it. */
 const hasDefault = (file) => /\bexport\s+default\b|\bas\s+default\b/.test(readFileSync(file, "utf8"));
 
-const surface = JSON.parse(readFileSync(join(sdk, "host-surface.json"), "utf8"));
+const forkSurface = join(sdk, "host-surface.fork.json");
+const surface = [...new Set([...JSON.parse(readFileSync(join(sdk, "host-surface.json"), "utf8")), ...(existsSync(forkSurface) ? JSON.parse(readFileSync(forkSurface, "utf8")) : [])])];
 rmSync(hostDir, { recursive: true, force: true });
 const written = [];
 const browserOnly = [];

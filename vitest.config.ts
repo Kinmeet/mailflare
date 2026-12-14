@@ -9,11 +9,18 @@ const r = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
+      // App packages reach the system through the SDK's host facades, which only re-export these modules; tests read
+      // them straight from the system (a facade's own `#lib` import would be read as plugin-sdk's package import).
+      '@mailflare/plugin-sdk/host/lib': r('./server/lib'),
+      '@mailflare/plugin-sdk/host/db': r('./server/db'),
+      '@mailflare/plugin-sdk/host/app/api': r('./server/handlers/api'),
       '~': r('./app'),
       '#lib': r('./server/lib'),
       '#db': r('./server/db'),
       '#handlers': r('./server/handlers'),
       '#plugins': r('./server/generated/plugins'),
+      'next/server': r('./server/lib/http/next-compat.ts'),
+      'next/headers': r('./server/lib/http/next-compat.ts'),
       'cloudflare:workers': r('./tests/unit/helpers/cloudflare-workers.mjs'),
       'nitropack/runtime': r('./tests/unit/helpers/nitropack-runtime.mjs'),
       'better-sqlite3': r('./tests/unit/helpers/better-sqlite3.mjs'),
