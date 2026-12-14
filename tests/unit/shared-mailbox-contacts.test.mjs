@@ -3,8 +3,8 @@ import { test, onTestFinished } from "vitest";
 import { loadApp, sharedMailboxSeed } from "./helpers/real-db.mjs";
 
 const { app, newDatabase } = await loadApp("shared-mailbox-contacts", `
-	export { GET as getContacts } from "./server/handlers/api/contacts/route.ts";
-	export { GET as getAvatar } from "./server/handlers/api/contacts/avatar/route.ts";
+	export { GET as getContacts } from "./packages/plugin-app-contacts/src/routes/contacts.ts";
+	export { GET as getAvatar } from "./packages/plugin-app-contacts/src/routes/avatar/route.ts";
 	export { createSession } from "./server/lib/auth/session.ts";
 `);
 

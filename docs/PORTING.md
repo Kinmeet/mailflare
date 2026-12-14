@@ -773,7 +773,8 @@ https://claude.ai/artifact/YDtszGSR41eCvmynVCFE9W. Status:
 | --- | --- | --- |
 | 1 Foundations | workspaces, SDK, app layers, resolver, migrations 0120/0121, host, registers, availability, system mail, `port.mjs` | Done (this section) |
 | 2 Admin → Plugins and System | switch off/on, remove, remove data, check page, plugin migrations ledger | To do |
-| 3 Contacts, 4 Calendar + Booking, 5 Drive | move each app's server code and screens into its package (in parallel) | To do |
+| 3 Contacts | handlers, import, CardDAV area and screens in `packages/plugin-app-contacts`; `dav.areas` register | Done (below) |
+| 4 Calendar + Booking, 5 Drive | move each app's server code and screens into its package (in parallel) | To do |
 | 6 Calls, 7 Email + Launcher + landing, 8 per-app backup and catching up | in that order | To do |
 
 How it is built here:
@@ -847,6 +848,32 @@ How it is built here:
   `../../../server/lib/`. Package screens (`*.tsx`), manifests, the resolver, the host generator and
   `mailflare.config.json` are ported by hand; plugins for other databases and providers, `pg`/`mysql` plugin
   migrations, generated files and the GitHub plugin download are ignored.
+
+
+### Contacts (phase 3)
+
+- **Server.** Upstream's `packages/plugin-app-contacts/src` as of 0.6.0: `routes.ts` with `/api/contacts`,
+  `/api/contacts/block`, `/api/contacts/avatar` and `/api/import/contacts` (each `appGate("app-contacts", …)`), the
+  CardDAV address book (`src/dav/`: card store, parse, edit, write, contact hooks, mirror and seeding, and `area.ts`),
+  and the contact import store (`src/system/lib/contacts/`). The fork's changes came across: the contacts list's
+  cursor paging and Saved/Other filter, unblock (`DELETE /api/contacts/block`), and no Gravatar.
+- **`dav.areas`.** `server/lib/dav/area.ts` and upstream's split of `handler`, `collections`, `reports` and `common`:
+  the system serves the WebDAV protocol and each app answers for its own area. Contacts registers `addressbooks`;
+  Calendar registers `calendars`, whose files moved to `packages/plugin-app-calendar/src/dav/` here too (they still
+  import `#lib/calendar/{feed,vtimezone,repeat-fields}`, so that package says `isolated: false` until phase 4 moves
+  those modules). An area whose app is out or off answers 404.
+- **Jobs.** Contact seeding runs from the app's `app.jobs` entry (`spaced`), no longer from `server/lib/scheduled/jobs.ts`.
+- **Screens.** The layer's `app/` has the Contacts page and the Directory pages (`/directory`, people, groups, org
+  chart) with the components and utils only they use. Pieces other apps use stay in the system: the contact avatar
+  and card (`ContactsContactAvatar`, `ContactsContactDetailsTrigger`, `ContactsImportedDetails`, the avatar form),
+  `DirectoryPersonAvatar`, `DirectoryMyProfileCard`/`ProfileForm` (Settings → Account), `useDirectoryPeople` and
+  `app/utils/directory/directory.ts`. Layer code reaches those with `~/…` (the root app) and its own files by relative path.
+- **Directory API stays in the system** for now (`server/handlers/api/directory`, `server/lib/directory`): compose
+  suggestions, calendar guests, Settings → Account and MCP `lookup_people` use it whether or not Contacts is built.
+  Its tables are claimed by Contacts (`tables`: `contact_details`, `dav_cards`, `directory_settings`,
+  `user_profiles`), and the directory code already treats a missing table as "not set up".
+- **Not yet:** the `search_contacts` tool moves to the app's `tools` register once that register exists (the
+  Assistant still gets it from `server/lib/agent/read-tools.ts`).
 
 ## Following upstream
 

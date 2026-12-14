@@ -25,7 +25,7 @@ await build({
 				encodeContactsCursor,
 				decodeContactsCursor,
 				toContactDetails,
-			} from "./server/handlers/api/contacts/utils.ts";
+			} from "./packages/plugin-app-contacts/src/routes/utils.ts";
 			export { filterContactSuggestions, formatContactSuggestion } from "./app/utils/compose/recipient-suggestions-utils.ts";
 			export { mergeRecipients } from "./app/utils/compose/recipient-utils.ts";
 		`,

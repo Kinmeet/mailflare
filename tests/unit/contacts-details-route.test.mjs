@@ -14,7 +14,7 @@ await build({
 			export { SqliteDatabase } from "./tests/unit/helpers/sqlite-database.mjs";
 			export { applyMigrations } from "./tests/unit/helpers/migrate.mjs";
 			export { createSession } from "./server/lib/auth/session.ts";
-			export * as contactsRoute from "./server/handlers/api/contacts/route.ts";
+			export * as contactsRoute from "./packages/plugin-app-contacts/src/routes/contacts.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "contact-details-route-entry.ts",
