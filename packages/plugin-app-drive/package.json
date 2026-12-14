@@ -17,6 +17,14 @@
 		"uses": {},
 		"mailflare": ">=0.5.0",
 		"capabilities": [],
+		"tables": [
+			"drive_items",
+			"drive_shares",
+			"drive_upload_parts",
+			"drive_group_shares",
+			"shared_drives",
+			"drive_members"
+		],
 		"app": {
 			"href": "/drive",
 			"labelKey": "account.drive",
@@ -36,6 +44,12 @@
 				"/shared-drives"
 			]
 		},
+		"files": [
+			{
+				"table": "drive_items",
+				"column": "r2_key"
+			}
+		],
 		"sdk": "^1.0.0",
 		"isolated": true
 	},
