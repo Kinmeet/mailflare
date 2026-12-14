@@ -774,7 +774,8 @@ https://claude.ai/artifact/YDtszGSR41eCvmynVCFE9W. Status:
 | 1 Foundations | workspaces, SDK, app layers, resolver, migrations 0120/0121, host, registers, availability, system mail, `port.mjs` | Done (this section) |
 | 2 Admin → Plugins and System | switch off/on, remove, remove data, check page, plugin migrations ledger | To do |
 | 3 Contacts | handlers, import, CardDAV area and screens in `packages/plugin-app-contacts`; `dav.areas` register | Done (below) |
-| 4 Calendar + Booking, 5 Drive | move each app's server code and screens into its package (in parallel) | To do |
+| 4 Calendar + Booking | handlers, reminders, tools (tools register), `calendar.v1`, Booking's own `bookings`, screens in `packages/plugin-app-{calendar,booking}` | Done (below) |
+| 5 Drive | move its server code and screens into its package | To do |
 | 6 Calls, 7 Email + Launcher + landing, 8 per-app backup and catching up | in that order | To do |
 
 How it is built here:
@@ -853,7 +854,8 @@ How it is built here:
   `bookings` is a core Drizzle migration (`20261213221024_add_bookings`), not a package migration, until the
   plugin migrations ledger exists (phase 2); booking still works while it is unapplied (`reservationsAvailable`).
   Calendar's `UpcomingPanel` and `UpcomingButton` are global components (`*.global.vue`) so the Booking page
-  shows them only when Calendar is built (upstream's `AppSlot`). Not ported yet: video calls on events (Calls,
+  shows them only when Calendar is built (upstream's `AppSlot`). The calendar DAV area (moved in phase 3) now imports the package's `feed`, `vtimezone` and
+  `repeat-fields`, so Calendar is isolated again. Not ported yet: video calls on events (Calls,
   phase 6) and hiding the guest field with Email off (needs the visible-apps list, phase 7). A layer's `~/`
   is the root `app/`, so a moved file imports another moved file by relative path; `nuxt typecheck` covers
   `packages/*/app` through `typescript.tsConfig.include`.
