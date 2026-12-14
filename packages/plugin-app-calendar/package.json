@@ -20,6 +20,13 @@
 		},
 		"mailflare": ">=0.5.0",
 		"capabilities": [],
+		"tables": [
+			"calendar_event_overrides",
+			"calendar_events",
+			"calendar_invite_tombstones",
+			"calendar_occurrence_responses",
+			"dav_calendar_objects"
+		],
 		"app": {
 			"href": "/calendar",
 			"labelKey": "account.calendar",
