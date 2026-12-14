@@ -13,6 +13,7 @@ export default definePlugin({
 	description: "Address book and recipient lookup.",
 	capabilities: [],
 	registers: {
+		tools: async () => (await import("./tools")).contactTools,
 		"dav.areas": [{ area: "addressbooks", load: async () => (await import("./dav/area")).default }],
 		// Copies existing contacts into the address book in slices; its budget assumes one run per five minutes.
 		"app.jobs": [

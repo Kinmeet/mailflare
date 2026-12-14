@@ -1,9 +1,8 @@
-import { and, asc, eq, inArray, or } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { docxXmlToText } from "#lib/agent/chat-files-utils";
 import { getDb } from "#db";
-import { contacts, folders, followUps, messages } from "#db/schema";
-import { containsLike } from "#db/sql";
+import { folders, followUps, messages } from "#db/schema";
 import { isMissingTableError } from "#lib/database-errors";
 import { getAttachmentForUser } from "#lib/email/attachments";
 import { hasReply } from "#lib/follow-ups/service";
@@ -41,18 +40,6 @@ export function readTools(context: AgentToolContext) {
 				const content = await readAttachmentText(await found.object.arrayBuffer(), extension);
 				return { contentTrust: "untrusted_third_party_content", ...readChatFile({ name: filename, kind: extension === "csv" || extension === "tsv" ? "table" : "text", content }, page) };
 			},
-		},
-		search_contacts: {
-			description: "Find the user's contacts by part of a name or email address. Use it to get an address before writing to someone named without one.",
-			inputSchema: z.object({ query: z.string().trim().min(1).max(200), limit: z.number().int().min(1).max(50).default(20) }),
-			execute: async ({ query, limit }: { query: string; limit?: number }) => ({
-				contacts: await getDb(context.env)
-					.select({ name: contacts.displayName, email: contacts.email, blocked: contacts.blocked, source: contacts.source })
-					.from(contacts)
-					.where(and(eq(contacts.userId, context.user.id), or(containsLike(contacts.email, query), containsLike(contacts.displayName, query))))
-					.orderBy(asc(contacts.email))
-					.limit(limit ?? 20),
-			}),
 		},
 		list_folders: {
 			description: "List the custom folders of the selected mailbox, with the ids that move_to_folder and create_inbox_rule take.",
