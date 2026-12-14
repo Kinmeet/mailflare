@@ -3,7 +3,6 @@ import { runAppJobs } from "#lib/apps/registers";
 import { runAgentMaintenance } from "#lib/agent/maintenance";
 import { purgeExpiredAuthRows } from "#lib/auth/purge";
 import { runScheduledDatabaseBackup } from "#lib/backups/runner";
-import { runCalendarReminders } from "#lib/calendar/reminders";
 import { runDavChangeRetention } from "#lib/dav/changes";
 import { runDeliverabilityDaily } from "#lib/deliverability/daily";
 import { runDomainDeletions } from "#lib/domains/deletion";
@@ -32,7 +31,6 @@ export function frequentJobs(env: CloudflareEnv, now: Date): ScheduledJob[] {
 		{ name: "Trash retention", run: () => runTrashRetention(env, now) },
 		{ name: "Scheduled domain removals", run: () => runDomainDeletions(env, now) },
 		{ name: "Follow-up reminders", run: () => runFollowUpReminders(env, now) },
-		{ name: "Calendar reminders", run: () => runCalendarReminders(env, now) },
 		// Its daily row budget assumes one run per five minutes.
 		{ name: "Promotions backfill", run: () => runPromotionsBackfill(env, now), everyFiveMinutes: true },
 		{ name: "Import job sweep", run: () => sweepImportJobs(env, now) },

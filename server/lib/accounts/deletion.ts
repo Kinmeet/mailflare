@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNotNull, lte } from "drizzle-orm";
 import { getDb } from "#db";
-import { calendarEvents, domains, mailboxes, messageAttachments, messages, sessions, users } from "#db/schema";
+import { domains, mailboxes, messageAttachments, messages, sessions, users } from "#db/schema";
 import { canManageDomains, canManageUsers, isPrimaryAdmin } from "#lib/auth/admin";
 import type { SessionUser } from "#lib/auth/types";
 import { emitAccountEvent } from "#lib/apps/registers";
@@ -20,14 +20,11 @@ function chunks<T>(items: T[], size = CHUNK): T[][] {
 }
 
 /**
- * Hands an account's data to another account. Calendar events move here; Drive (in its package) moves its files on
- * `user.transferred`, putting the top-level items into a folder on the receiving account.
+ * Hands an account's data to another account. The apps (in their packages) move their own data on `user.transferred`:
+ * Calendar its events, Drive its files, with the top-level items in a folder on the receiving account.
  */
 export async function transferAccountData(env: CloudflareEnv, fromId: string, fromName: string, toId: string): Promise<void> {
-	const db = getDb(env);
-	await db.update(calendarEvents).set({ userId: toId }).where(eq(calendarEvents.userId, fromId));
-	// Apps that live in their packages hand over their own data (upstream fires only this; the calendar step above
-	// moves into Calendar in its phase). A failing app is listed, never thrown.
+	// A failing app is listed, never thrown.
 	await emitAccountEvent(env, "user.transferred", { userId: fromId, fromName, toUserId: toId });
 }
 

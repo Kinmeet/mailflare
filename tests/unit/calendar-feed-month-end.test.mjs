@@ -10,7 +10,7 @@ const dir = mkdtempSync(join(root, "node_modules", "mailflare-calendar-feed-mont
 after(() => rmSync(dir, { recursive: true, force: true }));
 await build({
 	stdin: {
-		contents: `export { buildCalendarFeed } from "./server/lib/calendar/feed.ts"; export { expandCalendarEvents } from "./app/utils/calendar/calendar.ts";`,
+		contents: `export { buildCalendarFeed } from "./packages/plugin-app-calendar/src/system/lib/calendar/feed.ts"; export { expandCalendarEvents } from "./app/utils/calendar/calendar.ts";`,
 		resolveDir: root,
 		sourcefile: "calendar-feed-month-end-entry.ts",
 	},

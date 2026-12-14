@@ -9,7 +9,7 @@ import { build } from "./helpers/esbuild.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const dir = mkdtempSync(join(tmpdir(), "mailflare-calendar-confirm-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
-await build({ entryPoints: [join(root, "server/lib/calendar/confirmation.ts")], outfile: join(dir, "c.mjs"), bundle: true, platform: "node", format: "esm", logLevel: "silent", alias: { } });
+await build({ entryPoints: [join(root, "packages/plugin-app-calendar/src/system/lib/calendar/confirmation.ts")], outfile: join(dir, "c.mjs"), bundle: true, platform: "node", format: "esm", logLevel: "silent", alias: { } });
 const { createCalendarConfirmation, readCalendarConfirmation } = await import(pathToFileURL(join(dir, "c.mjs")).href);
 
 const env = { CF_TOKEN: "test-secret" };

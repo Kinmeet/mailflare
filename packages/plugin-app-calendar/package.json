@@ -4,7 +4,8 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts"
 	},
 	"mailflare": {
 		"id": "app-calendar",
@@ -19,6 +20,13 @@
 		},
 		"mailflare": ">=0.5.0",
 		"capabilities": [],
+		"tables": [
+			"calendar_event_overrides",
+			"calendar_events",
+			"calendar_invite_tombstones",
+			"calendar_occurrence_responses",
+			"dav_calendar_objects"
+		],
 		"app": {
 			"href": "/calendar",
 			"labelKey": "account.calendar",
@@ -35,7 +43,7 @@
 			]
 		},
 		"sdk": "^1.0.0",
-		"isolated": false
+		"isolated": true
 	},
 	"dependencies": {
 		"@mailflare/plugin-sdk": "workspace:*"

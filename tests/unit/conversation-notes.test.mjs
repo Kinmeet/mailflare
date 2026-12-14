@@ -57,7 +57,6 @@ const mcpMocks = {
 	"#lib/agent/edit-draft": `export const editAgentDraft = () => { throw new Error("not under test"); };`,
 	"#lib/agent/approvals/utils": `export const requestAgentSend = () => { throw new Error("not under test"); }; export const getAgentSendRequest = () => { throw new Error("not under test"); }; export const confirmAgentSend = () => { throw new Error("not under test"); };`,
 	"#lib/email/scheduled": `export const cancelScheduledSend = () => { throw new Error("not under test"); }; export const getScheduledTime = () => { throw new Error("not under test"); };`,
-	"#lib/calendar/tools": `export const CALENDAR_TOOL_NAMES = []; export const calendarToolDescriptions = {}; export const calendarToolSchemas = {}; export const calendarToolScope = () => "mcp:calendar-read"; export const runCalendarTool = () => { throw new Error("not under test"); };`,
 	"#lib/tools/registry": `export const registerPluginMcpTools = async () => {};`,
 	"./admin-tools": `export const registerAdminMcpTools = () => {};`,
 };

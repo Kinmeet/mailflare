@@ -1,8 +1,8 @@
 import { definePlugin } from "@mailflare/plugin-sdk";
 
 /**
- * The Booking app. Its handlers, screens and register entries move into this package in the app's own phase
- * (docs/PORTING.md, "Apps and plugins"); until then its code is still in the system layer and this only names the app.
+ * The Booking app. Its handlers and screens live in this package (`./routes`, the layer's `app/`);
+ * this package is what puts the app in a build, lets an admin turn it on or off, and states what it depends on.
  */
 export default definePlugin({
 	id: "app-booking",
@@ -11,4 +11,7 @@ export default definePlugin({
 	name: "Booking",
 	description: "Public booking pages and availability.",
 	capabilities: [],
+	registers: {
+		"app.badge": async (ctx) => (await import("./system/lib/booking/badge")).upcomingBookingCount(ctx),
+	},
 });

@@ -1,7 +1,7 @@
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { getDb } from "#db";
 import { isMissingTableError } from "#lib/database-errors";
-import { driveItems } from "#db/schema";
+import { calendarEvents, driveItems } from "#db/schema";
 import { deleteDriveItems } from "#lib/drive/access";
 import { driveObjectKey } from "#lib/drive/utils";
 import { newId } from "#lib/ids";
@@ -9,7 +9,7 @@ import { newId } from "#lib/ids";
 /*
  * What each app does about an account event. The apps register these through `account.events`
  * (packages/plugin-app-*), the system only fires the event (server/lib/apps/registers.ts).
- * Upstream's file also holds Email's and Calendar's; they come across when those apps move into their packages.
+ * Upstream's file also holds Email's; it comes across when Email moves into its package.
  */
 
 const CHUNK = 50;
@@ -67,4 +67,9 @@ export async function transferDriveData(env: CloudflareEnv, fromId: string, from
 	const rootIds = items.filter((row) => !row.parentId).map((row) => row.id);
 	for (const ids of chunks(rootIds)) await db.update(driveItems).set({ parentId: folderId }).where(inArray(driveItems.id, ids));
 	await db.update(driveItems).set({ ownerId: toId }).where(and(eq(driveItems.ownerId, fromId), isNull(driveItems.uploadId)));
+}
+
+/** Calendar: hands the events to another account. */
+export async function transferCalendarData(env: CloudflareEnv, fromId: string, toId: string): Promise<void> {
+	await getDb(env).update(calendarEvents).set({ userId: toId }).where(eq(calendarEvents.userId, fromId));
 }
