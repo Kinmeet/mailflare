@@ -12,6 +12,7 @@ const { app, newDatabase } = await loadApp("mcp-cancel-scheduled", `export { cre
 	"#lib/agent/edit-draft": `export const editAgentDraft = () => { throw new Error("not under test"); };`,
 	"#lib/agent/approvals/utils": `export const requestAgentSend = () => { throw new Error("not under test"); }; export const getAgentSendRequest = () => { throw new Error("not under test"); }; export const confirmAgentSend = () => { throw new Error("not under test"); };`,
 	"#lib/calendar/tools": `export const CALENDAR_TOOL_NAMES = []; export const calendarToolDescriptions = {}; export const calendarToolSchemas = {}; export const calendarToolScope = () => "mcp:calendar-read"; export const runCalendarTool = () => { throw new Error("not under test"); };`,
+	"#lib/tools/registry": `export const registerPluginMcpTools = async () => {};`,
 	"./admin-tools": `export const registerAdminMcpTools = () => {};`,
 } });
 
@@ -24,7 +25,7 @@ const scheduled = (permission) => `${sharedMailboxSeed(permission)}
 async function cancelAs(t, permission, who = "delegate") {
 	const { env, sqlite } = await newDatabase(t, scheduled(permission));
 	const delegate = { id: who, email: `${who}@example.com`, role: "user" };
-	const server = app.createMailflareMcpHandler(env, { keyId: "key", user: delegate, scopes: ["mcp:read", "mcp:draft"], mailboxIds: ["mb-team"] }, "http://localhost", "");
+	const server = await app.createMailflareMcpHandler(env, { keyId: "key", user: delegate, scopes: ["mcp:read", "mcp:draft"], mailboxIds: ["mb-team"] }, "http://localhost", "");
 	const result = await server.tools.get("cancel_scheduled_send")({ mailboxId: "mb-team", messageId: "m-sched" });
 	return { data: JSON.parse(result.content[0].text), isError: !!result.isError, sqlite };
 }
