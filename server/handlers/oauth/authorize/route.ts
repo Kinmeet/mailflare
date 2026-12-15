@@ -1,7 +1,7 @@
 // Fork-only. OIDC authorization endpoint: code flow with PKCE (S256) only.
 import { getEnv } from "#lib/cloudflare";
 import { getSessionFromToken, getSessionTokenFromRequestHeaders } from "#lib/auth/session";
-import { findAppByClientId, parseRedirectUris } from "#lib/oidc/apps";
+import { findAppByClientId, isRegisteredRedirectUri } from "#lib/oidc/apps";
 import { checkAccess, createAuthorizationCode, getIssuer, normalizeScope } from "#lib/oidc/service";
 
 function redirect(location: string): Response {
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 	const app = await findAppByClientId(env, clientId);
 	if (!app) return showError("unknown_app");
 	const redirectUri = query.get("redirect_uri");
-	if (!redirectUri || !parseRedirectUris(app).includes(redirectUri)) return showError("bad_redirect", clientId);
+	if (!redirectUri || !isRegisteredRedirectUri(app, redirectUri)) return showError("bad_redirect", clientId);
 
 	// From here on, errors go back to the app (RFC 6749 §4.1.2.1), with the issuer (RFC 9207).
 	const state = query.get("state");
