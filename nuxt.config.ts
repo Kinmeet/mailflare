@@ -6,14 +6,59 @@ import { resolvePlugins } from './scripts/resolve-plugins.mjs'
 
 // Mailflare on Nuxt, deployed as a single Cloudflare Worker.
 // A port of upstream Mailflare (Next.js); see README.md and docs/.
-const D1_DATABASE_ID = '2c5e6a86-7940-44cc-9f11-2dc855d60cd9'
-const KV_NAMESPACE_ID = '7508952e90a94acca8e3b1cb27854e9f'
-const CACHE_NAMESPACE_ID = 'f35fc0ad21a5478ca13216230146e872'
-const WORKER_NAME = 'flytower-mail'
+// Where this build deploys. One repository serves more than one Cloudflare account: each account's
+// Workers Build sets MAILFLARE_DEPLOYMENT, and a build without it is Flytower's. Resource names are
+// the same in every account; only their ids, the Worker name and the host differ.
+interface Deployment {
+  workerName: string
+  host: string
+  d1: string
+  kv: string
+  cache: string
+  previewD1: string
+  previewKv: string
+  previewCache: string
+  /** R2 jurisdiction of both buckets, when they were created in one. */
+  r2Jurisdiction?: 'eu'
+}
+const DEPLOYMENTS: Record<string, Deployment> = {
+  flytower: {
+    workerName: 'flytower-mail',
+    host: 'mail.flytower.dev',
+    d1: '2c5e6a86-7940-44cc-9f11-2dc855d60cd9',
+    kv: '7508952e90a94acca8e3b1cb27854e9f',
+    cache: 'f35fc0ad21a5478ca13216230146e872',
+    previewD1: '6fc59f07-dc1d-43cc-b8ed-685968bd83c1',
+    previewKv: '35228e8c35d543c7ba6f0fac4ab6252b',
+    previewCache: '62a063fafcc846dfaad838866e96a347',
+  },
+  // Kinmeet's interim mail, on the Kinmeet account. Data stays in Europe: D1 in Western Europe and
+  // R2 in the EU jurisdiction.
+  kinmeet: {
+    workerName: 'kinmeet-mail',
+    host: 'mail.kinmeet.org.uk',
+    d1: '0398d858-275a-4352-aaa9-0e07aaa8eb52',
+    kv: '38dde21dc7c04bc3bdda7d233cb8febb',
+    cache: 'dc1a50d4e4454d9aa2f6e7dc2dc810b5',
+    previewD1: '41b5856d-f2e1-4e41-be63-a7182d528fd3',
+    previewKv: '959a8f3d109a4c3ab2f11a246bf419ff',
+    previewCache: '1a7931e68a7848099141e8107083816e',
+    r2Jurisdiction: 'eu',
+  },
+}
+const deploymentName = process.env.MAILFLARE_DEPLOYMENT || 'flytower'
+const deployment = DEPLOYMENTS[deploymentName]
+if (!deployment) throw new Error(`Unknown MAILFLARE_DEPLOYMENT "${deploymentName}"; expected one of ${Object.keys(DEPLOYMENTS).join(', ')}`)
+const D1_DATABASE_ID = deployment.d1
+const KV_NAMESPACE_ID = deployment.kv
+const CACHE_NAMESPACE_ID = deployment.cache
+const WORKER_NAME = deployment.workerName
+const HOST = deployment.host
+const R2_JURISDICTION = deployment.r2Jurisdiction ? { jurisdiction: deployment.r2Jurisdiction } : {}
 // Preview-only resources for Worker Previews (see `previews` below).
-const PREVIEW_D1_DATABASE_ID = '6fc59f07-dc1d-43cc-b8ed-685968bd83c1'
-const PREVIEW_KV_NAMESPACE_ID = '35228e8c35d543c7ba6f0fac4ab6252b'
-const PREVIEW_CACHE_NAMESPACE_ID = '62a063fafcc846dfaad838866e96a347'
+const PREVIEW_D1_DATABASE_ID = deployment.previewD1
+const PREVIEW_KV_NAMESPACE_ID = deployment.previewKv
+const PREVIEW_CACHE_NAMESPACE_ID = deployment.previewCache
 const r = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineNuxtConfig({
@@ -69,7 +114,7 @@ export default defineNuxtConfig({
   hub: {
     // Migrations are applied by the in-app runner (server/lib/migrations), not by NuxtHub.
     db: { dialect: 'sqlite', driver: 'd1', connection: { databaseId: D1_DATABASE_ID }, applyMigrationsDuringDev: false },
-    blob: { driver: 'cloudflare-r2', binding: 'BUCKET', bucketName: 'mailflare-raw' },
+    blob: { driver: 'cloudflare-r2', binding: 'BUCKET', bucketName: 'mailflare-raw', ...R2_JURISDICTION },
     kv: { driver: 'cloudflare-kv-binding', namespaceId: KV_NAMESPACE_ID },
     cache: { driver: 'cloudflare-kv-binding', namespaceId: CACHE_NAMESPACE_ID },
   },
@@ -95,7 +140,7 @@ export default defineNuxtConfig({
         name: WORKER_NAME,
         compatibility_date: '2026-11-01',
         compatibility_flags: ['nodejs_compat', 'global_fetch_strictly_public'],
-        routes: [{ pattern: 'mail.flytower.dev', custom_domain: true }],
+        routes: [{ pattern: HOST, custom_domain: true }],
         observability: { enabled: true },
         upload_source_maps: true,
         images: { binding: 'IMAGES' },
@@ -103,7 +148,7 @@ export default defineNuxtConfig({
         send_email: [{ name: 'EMAIL' }],
         services: [{ binding: 'WORKER_SELF_REFERENCE', service: WORKER_NAME }],
         triggers: { crons: ['0 2 * * *', '*/5 * * * *'] },
-        vars: { CF_EMAIL_WORKER_NAME: WORKER_NAME, APP_URL: 'https://mail.flytower.dev' },
+        vars: { CF_EMAIL_WORKER_NAME: WORKER_NAME, APP_URL: `https://${HOST}` },
         // @ts-expect-error ratelimits is valid Wrangler config but missing from Nitro's type
         ratelimits: [
           { name: 'LOGIN_RATE_LIMIT', namespace_id: '1001', simple: { limit: 20, period: 60 } },
@@ -138,7 +183,7 @@ export default defineNuxtConfig({
           ai: { binding: 'AI' },
           images: { binding: 'IMAGES' },
           d1_databases: [{ binding: 'DB', database_name: 'mailflare-preview', database_id: PREVIEW_D1_DATABASE_ID }],
-          r2_buckets: [{ binding: 'BUCKET', bucket_name: 'mailflare-preview' }],
+          r2_buckets: [{ binding: 'BUCKET', bucket_name: 'mailflare-preview', ...R2_JURISDICTION }],
           kv_namespaces: [
             { binding: 'KV', id: PREVIEW_KV_NAMESPACE_ID },
             { binding: 'CACHE', id: PREVIEW_CACHE_NAMESPACE_ID },
