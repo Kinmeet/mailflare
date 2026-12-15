@@ -2931,7 +2931,7 @@
 	"oidc.apps.homepage": "Home page",
 	"oidc.apps.homepageHint": "Optional. Shown when someone cannot sign in, so they can find their way back.",
 	"oidc.apps.redirectUris": "Redirect URLs",
-	"oidc.apps.redirectUrisHint": "One per line. Must match exactly. Use https, or http for localhost.",
+	"oidc.apps.redirectUrisHint": "One per line. Must match exactly. Use https, or http for localhost. A * may stand for the first part of an https host, such as https://*.preview.example.org.uk/callback.",
 	"oidc.apps.roles": "Roles",
 	"oidc.apps.rolesHint": "The roles this app understands. The key is sent to the app in the roles claim.",
 	"oidc.apps.roleKey": "Key",

@@ -34,6 +34,24 @@ Register the app in Admin › Apps with its exact redirect URLs (https, or http 
 it understands. Copy the client ID and secret; the secret is shown once and can be replaced with
 "New secret".
 
+### Wildcard redirect URLs
+
+An app with a deployment per branch, such as `feature-x.preview.example.org.uk`, can register one
+redirect URL that covers them all: `https://*.preview.example.org.uk/api/auth/callback`. The rules:
+
+- The `*` must be the whole leftmost label of the host, and there can be only one. `https://pr-*.…`,
+  `https://a.*.…` and a `*` in the path, query or port are refused.
+- https only. Write the rest of the host in lower case.
+- The wildcard must sit at least two labels below the registrable domain, so it never covers a whole
+  domain: `https://*.preview.example.org.uk/…` is allowed, `https://*.example.org.uk/…` is not.
+- At sign-in the `*` matches exactly one label: lower-case letters, digits and inner hyphens, 1 to 63
+  characters. It never matches a dot, an empty label or the bare host, so
+  `https://preview.example.org.uk/…` and `https://a.b.preview.example.org.uk/…` do not match.
+- Everything else (scheme, port, path, query) must match character for character, as with exact URLs.
+
+Exact URLs work as before, and an app can list both. Keep production apps on exact URLs: a wildcard
+trusts every host under it, so give it only to an app whose roles are safe for a preview to hold.
+
 ### Tokens
 
 The token response has `access_token`, `id_token`, `refresh_token`, `expires_in: 900`, `scope` and
