@@ -1,0 +1,34 @@
+{
+  "name": "Kinmeet Mail",
+  "short_name": "Kinmeet Mail",
+  "description": "Mail, calendar and files for Kinmeet volunteers.",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/inbox",
+  "display": "standalone",
+  "background_color": "#1A1714",
+  "theme_color": "#2E5D4B",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+/* Kinmeet brand: wilder green on warm bark, Atkinson Hyperlegible Next. Colours from the Kinmeet
+   website's design tokens (wilder green #2E5D4B is 700, bark #3B3630 is 800, cream and sand are
+   bark 50 and 100); the other shades are filled in around them. @nuxt/fonts (bundled with Nuxt UI)
+   self-hosts the font at build time. Contrast: wilder 700 on white 7.5:1, wilder 400 on bark 900 4.7:1. */
+@theme static {
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-wilder-50: #EEF5F1;
+  --color-wilder-100: #D5E8DE;
+  --color-wilder-200: #BDDCCA;
+  --color-wilder-300: #93C6AB;
+  --color-wilder-400: #6AAB8C;
+  --color-wilder-500: #3F7F62;
+  --color-wilder-600: #346B54;
+  --color-wilder-700: #2E5D4B;
+  --color-wilder-800: #1F4436;
+  --color-wilder-900: #183629;
+  --color-wilder-950: #0D1F17;
+
+  --color-bark-50: #F7F3E8;
+  --color-bark-100: #EFEADC;
+  --color-bark-200: #DDD6C4;
+  --color-bark-300: #B9B2A1;
+  --color-bark-400: #8F887B;
+  --color-bark-500: #6F685E;
+  --color-bark-600: #5E5850;
+  --color-bark-700: #4A453E;
+  --color-bark-800: #3B3630;
+  --color-bark-900: #282420;
+  --color-bark-950: #1A1714;
+}

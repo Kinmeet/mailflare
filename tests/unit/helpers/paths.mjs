@@ -14,6 +14,8 @@ export const alias = {
 	"#db": join(root, "server/db"),
 	"#handlers": join(root, "server/handlers"),
 	"#plugins": join(root, "server/generated/plugins"),
+	// The default deployment's brand, as nuxt.config.ts chooses it without MAILFLARE_DEPLOYMENT.
+	"#brand": join(root, "brands/flytower"),
 	"cloudflare:workers": join(root, "tests/unit/helpers/cloudflare-workers.mjs"),
 	"nitropack/runtime": join(root, "tests/unit/helpers/nitropack-runtime.mjs"),
 	"next/server": join(root, "server/lib/http/next-compat.ts"),
@@ -31,7 +33,7 @@ export function fromHostFacade(path) {
 	return null;
 }
 
-const aliasPattern = /^(~|#lib|#db|#handlers|#plugins)(\/.*)?$|^cloudflare:workers$|^nitropack\/runtime$|^next\/(?:server|headers)$/;
+const aliasPattern = /^(~|#lib|#db|#handlers|#plugins|#brand)(\/.*)?$|^cloudflare:workers$|^nitropack\/runtime$|^next\/(?:server|headers)$/;
 
 /**
  * esbuild plugin resolving the aliases above. A plugin rather than esbuild's `alias` option, because
@@ -52,7 +54,7 @@ export const aliasPlugin = {
 		builder.onResolve({ filter: /^@mailflare\/plugin-app-[\w-]+$/ }, (args) => ({ path: join(root, "packages", args.path.slice("@mailflare/".length), "src", "index.ts") }));
 		builder.onResolve({ filter: aliasPattern }, async (args) => {
 			if (args.pluginData?.mailflareAlias) return undefined;
-			const match = args.path.match(/^(~(?=\/|$)|#lib|#db|#handlers|#plugins|cloudflare:workers|nitropack\/runtime|next\/server|next\/headers)(.*)$/);
+			const match = args.path.match(/^(~(?=\/|$)|#lib|#db|#handlers|#plugins|#brand|cloudflare:workers|nitropack\/runtime|next\/server|next\/headers)(.*)$/);
 			const target = alias[match[1]] + (match[2] ?? "");
 			const result = await builder.resolve(target, { kind: args.kind, resolveDir: args.resolveDir, importer: args.importer, pluginData: { mailflareAlias: true } });
 			return result.errors.length ? { errors: result.errors } : { path: result.path, external: result.external, namespace: result.namespace };

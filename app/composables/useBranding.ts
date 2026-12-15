@@ -1,8 +1,9 @@
 // Installation name and icon, ported from legacy/src/components/branding-provider.tsx. /api/branding is
 // public, so this also works on signed-out pages.
+import brand from '#brand/brand'
 import type { Branding } from '#lib/branding/types'
 
-export const DEFAULT_BRANDING: Branding = { appName: 'Flytower Mail', hasCustomIcon: false, canCustomizeBranding: true }
+export const DEFAULT_BRANDING: Branding = { appName: brand.appName, hasCustomIcon: false, canCustomizeBranding: true }
 
 const useBrandingState = () => useState<Branding>('branding', () => ({ ...DEFAULT_BRANDING }))
 const useIconVersion = () => useState('branding-icon-version', () => 0)

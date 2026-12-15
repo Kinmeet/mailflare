@@ -21,6 +21,11 @@ databases are in Western Europe and its R2 buckets in the EU jurisdiction. To ad
 create the resources below on the new account, add an entry to `DEPLOYMENTS`, and set the
 variable on that account's Workers Build (production and Previews).
 
+Each deployment also has a brand in `brands/<deployment>/`: `brand.ts` (the default app name and
+the Nuxt UI palette), `theme.css` (fonts and colour scales) and `public/` (icons, `manifest.webmanifest`
+and `offline.html`, served from the site root). Code reaches it through the `#brand` alias. A name set
+on the Branding page still wins over the brand's default.
+
 The rest of this page describes Flytower's; Kinmeet's is the same with its own names.
 
 ## How it deploys
