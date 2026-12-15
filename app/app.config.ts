@@ -1,7 +1,9 @@
+import brand from '#brand/brand'
+
 export default defineAppConfig({
   ui: {
-    // Fork-only: the Flytower palette (app/assets/css/main.css).
-    colors: { primary: 'tungsten', neutral: 'steel' },
+    // Fork-only: the deployment's palette (brands/<deployment>/theme.css).
+    colors: brand.colors,
     // Form controls fill their field. Pass a width class (w-32, flex-1, w-auto) to size one differently.
     input: { slots: { root: 'w-full' } },
     inputNumber: { slots: { root: 'w-full' } },

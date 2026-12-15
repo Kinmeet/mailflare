@@ -109,6 +109,9 @@ export default defineNuxtConfig({
     // App packages keep upstream's Next.js imports; these are the fork's stand-ins (docs/PORTING.md, "Apps and plugins").
     'next/server': r('./server/lib/http/next-compat.ts'),
     'next/headers': r('./server/lib/http/next-compat.ts'),
+    // The deployment's brand: name and palette (brand.ts), fonts and colours (theme.css), and the static
+    // icons, manifest and offline page (public/, served below).
+    '#brand': r(`./brands/${deploymentName}`),
   },
 
   hub: {
@@ -126,6 +129,8 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'cloudflare_module',
+    // The brand's icons, manifest.webmanifest and offline.html, served from the site root beside public/.
+    publicAssets: [{ dir: r(`./brands/${deploymentName}/public`), baseURL: '/' }],
     // Drizzle Kit 1.0 has no `drizzle-kit/api`; NuxtHub's dev-only Studio handler still imports it.
     alias: { 'drizzle-kit/api': r('./server/dev/drizzle-kit-api.ts') },
     // Lets ported code read the current request (cookies(), headers()) without threading the event.

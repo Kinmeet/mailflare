@@ -19,6 +19,8 @@ export default defineConfig({
       '#db': r('./server/db'),
       '#handlers': r('./server/handlers'),
       '#plugins': r('./server/generated/plugins'),
+      // The default deployment's brand, as nuxt.config.ts chooses it without MAILFLARE_DEPLOYMENT.
+      '#brand': r('./brands/flytower'),
       'next/server': r('./server/lib/http/next-compat.ts'),
       'next/headers': r('./server/lib/http/next-compat.ts'),
       'cloudflare:workers': r('./tests/unit/helpers/cloudflare-workers.mjs'),

@@ -2927,7 +2927,7 @@
 	"oidc.apps.create": "Register app",
 	"oidc.apps.creating": "Registering…",
 	"oidc.apps.name": "Name",
-	"oidc.apps.namePlaceholder": "Flytower Admin",
+	"oidc.apps.namePlaceholder": "Staff admin",
 	"oidc.apps.homepage": "Home page",
 	"oidc.apps.homepageHint": "Optional. Shown when someone cannot sign in, so they can find their way back.",
 	"oidc.apps.redirectUris": "Redirect URLs",

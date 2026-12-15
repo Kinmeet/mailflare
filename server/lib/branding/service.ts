@@ -2,10 +2,13 @@ import { eq } from "drizzle-orm";
 import { getDb } from "#db";
 import { appSettings } from "#db/schema";
 import type { Branding } from "./types";
+import brand from "#brand/brand";
 
 export const APP_SETTINGS_ID = "default";
-// Fork-only: the name shown until one is set on the Branding page.
-export const DEFAULT_APP_NAME = "Flytower Mail";
+// Fork-only: the deployment's name (brands/<deployment>/brand.ts), shown until one is set on the Branding page.
+export const DEFAULT_APP_NAME = brand.appName;
+// The column's default from upstream's migration 0012. A database still holding it has never had a name set.
+const UPSTREAM_APP_NAME = "Mailflare";
 export const BRANDING_ICON_KEY = "branding/app-icon";
 
 export async function getBranding(env: CloudflareEnv): Promise<Branding> {
@@ -16,7 +19,7 @@ export async function getBranding(env: CloudflareEnv): Promise<Branding> {
 			.where(eq(appSettings.id, APP_SETTINGS_ID))
 			.limit(1);
 		return {
-			appName: settings?.appName || DEFAULT_APP_NAME,
+			appName: settings?.appName && settings.appName !== UPSTREAM_APP_NAME ? settings.appName : DEFAULT_APP_NAME,
 			hasCustomIcon: !!settings?.iconKey,
 			canCustomizeBranding: true,
 		};

@@ -1,3 +1,4 @@
--- Fork-only: installs still called the upstream default take the Flytower name. A name set on the
--- Branding page is left alone.
-UPDATE `app_settings` SET `app_name` = 'Flytower Mail' WHERE `app_name` = 'Mailflare';
+-- Fork-only, now empty: this used to rename installs still called the upstream default to
+-- 'Flytower Mail'. The default name now comes from the deployment's brand (brands/<deployment>/brand.ts)
+-- and getBranding treats the upstream default as unset, so a fresh Kinmeet install is not named
+-- Flytower. Installs that already ran it keep the name it set.
