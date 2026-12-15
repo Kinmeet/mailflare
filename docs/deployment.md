@@ -4,6 +4,25 @@ This fork runs as one Cloudflare Worker, `flytower-mail`, on the Flytower accoun
 https://mail.flytower.dev. Everything it uses lives on Cloudflare: D1, R2, KV, Queues, a Durable
 Object, Workers AI, Images, Email Routing and Email Sending.
 
+## Deployments
+
+The same code deploys to more than one Cloudflare account. `nuxt.config.ts` lists them in
+`DEPLOYMENTS`, and each account's Workers Build picks one with the build variable
+`MAILFLARE_DEPLOYMENT`. A build without it is Flytower's.
+
+| `MAILFLARE_DEPLOYMENT` | Account | Worker | Host |
+| --- | --- | --- | --- |
+| `flytower` (default) | Flytower | `flytower-mail` | https://mail.flytower.dev |
+| `kinmeet` | Kinmeet | `kinmeet-mail` | https://mail.kinmeet.org.uk |
+
+Every deployment uses the same resource names on its own account (D1 `mailflare`, R2
+`mailflare-raw`, the `mailflare-*` queues and so on); only their ids differ. Kinmeet's D1
+databases are in Western Europe and its R2 buckets in the EU jurisdiction. To add a deployment,
+create the resources below on the new account, add an entry to `DEPLOYMENTS`, and set the
+variable on that account's Workers Build (production and Previews).
+
+The rest of this page describes Flytower's; Kinmeet's is the same with its own names.
+
 ## How it deploys
 
 Workers Builds watches this repository. Every push to `nuxt` runs `bun run build` and
